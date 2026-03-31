@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>अमृत मेस – Amrit Mess Bhilai</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   ROOT & BASE
+═══════════════════════════════════════ */
+:root{
+  --saffron:#E8611A;
+  --deep-saffron:#C94E0F;
+  --turmeric:#D4A017;
+  --gold:#C9900C;
+  --cream:#FDF6EC;
+  --parchment:#F5E8CC;
+  --darkbrown:#1E0F05;
+  --midbrown:#3D1F0A;
+  --deepred:#7A1010;
+  --maroon:#9B1C1C;
+  --leaf:#2D6A2F;
+  --smoke:#F2E4C8;
+  --copper:#B87333;
+  --ivory:#FEFAF2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  background:var(--ivory);
+  color:var(--darkbrown);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ═══════════════════════════════════════
+   CUSTOM SCROLLBAR
+═══════════════════════════════════════ */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--darkbrown);}
+::-webkit-scrollbar-thumb{background:var(--turmeric);border-radius:3px;}
+
+/* ═══════════════════════════════════════
+   RANGOLI BORDER STRIP
+═══════════════════════════════════════ */
+.rangoli-strip{
+  height:12px;
+  background:repeating-linear-gradient(
+    90deg,
+    var(--saffron) 0px 16px,
+    var(--turmeric) 16px 32px,
+    var(--deepred) 32px 48px,
+    var(--leaf) 48px 64px,
+    var(--turmeric) 64px 80px
+  );
+  position:relative;
+}
+.rangoli-strip::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  background:rgba(0,0,0,.2);
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav{
+  background:var(--darkbrown);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 40px;
+  height:64px;
+  position:sticky;top:0;z-index:200;
+  border-bottom:2px solid var(--turmeric);
+}
+nav::before{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.nav-logo{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:1.6rem;
+  color:var(--turmeric);
+  letter-spacing:1px;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo .logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--saffron);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:.7;}}
+
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{
+  color:rgba(255,255,255,.6);
+  text-decoration:none;
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:0 16px;
+  height:64px;
+  display:flex;align-items:center;
+  border-right:1px solid rgba(255,255,255,.06);
+  transition:color .25s, background .25s;
+}
+.nav-links a:hover{color:var(--turmeric);background:rgba(212,160,23,.06);}
+
+.nav-cta{
+  background:var(--saffron);
+  color:#fff !important;
+  padding:0 20px !important;
+  border-radius:0 !important;
+  font-weight:600 !important;
+  transition:background .2s !important;
+}
+.nav-cta:hover{background:var(--deep-saffron) !important;}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--turmeric);transition:.3s;}
+.mobile-menu{
+  display:none;
+  position:fixed;inset:0;z-index:300;
+  background:var(--darkbrown);
+  flex-direction:column;align-items:center;justify-content:center;gap:0;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  color:rgba(255,255,255,.7);text-decoration:none;
+  font-size:1.2rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  padding:18px 40px;width:100%;text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:color .2s,background .2s;
+}
+.mobile-menu a:hover{color:var(--turmeric);background:rgba(212,160,23,.06);}
+.mobile-close{
+  position:absolute;top:20px;right:24px;
+  font-size:2rem;color:var(--turmeric);cursor:pointer;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:var(--darkbrown);
+}
+
+/* SVG Mandala BG */
+.hero-mandala{
+  position:absolute;
+  inset:0;
+  display:flex;align-items:center;justify-content:center;
+  opacity:.07;
+  pointer-events:none;
+}
+.hero-mandala svg{
+  width:min(90vw,700px);
+  height:min(90vw,700px);
+  animation:spin-slow 80s linear infinite;
+}
+@keyframes spin-slow{to{transform:rotate(360deg);}}
+
+/* Decorative petals / dots */
+.hero-petal{
+  position:absolute;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--turmeric);
+  animation:float-dot 8s ease-in-out infinite;
+  opacity:.4;
+}
+@keyframes float-dot{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-20px) scale(1.3);}
+}
+
+/* Diagonal light beam */
+.hero-beam{
+  position:absolute;
+  top:-200px;right:10%;
+  width:300px;height:140%;
+  background:linear-gradient(180deg,transparent,rgba(212,160,23,.04),rgba(232,97,26,.06),transparent);
+  transform:rotate(-15deg);
+  pointer-events:none;
+}
+
+/* Hero content */
+.hero-inner{
+  position:relative;z-index:2;
+  text-align:center;
+  padding:60px 24px 80px;
+  max-width:900px;
+}
+
+.hero-ornament{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin-bottom:24px;
+  animation:reveal .8s ease both;
+}
+.hero-ornament-line{
+  height:1px;width:60px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.hero-ornament-line.r{transform:scaleX(-1);}
+.hero-ornament-text{
+  font-size:.68rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--turmeric);font-weight:600;
+}
+
+.hero-hindi{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:clamp(4rem,13vw,9rem);
+  color:var(--turmeric);
+  line-height:.9;
+  text-shadow:0 0 60px rgba(212,160,23,.3), 0 4px 0 rgba(0,0,0,.5);
+  animation:rise .9s .1s ease both;
+  position:relative;
+}
+.hero-hindi::after{
+  content:'अमृत मेस';
+  position:absolute;inset:0;
+  color:transparent;
+  background:linear-gradient(180deg,var(--turmeric) 0%,var(--gold) 50%,var(--saffron) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  filter:blur(0);
+}
+
+.hero-divider{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:18px 0;
+  animation:rise .9s .2s ease both;
+}
+.hero-divider-line{flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,160,23,.5));}
+.hero-divider-line.r{transform:scaleX(-1);}
+.hero-divider-icon{color:var(--saffron);font-size:1.3rem;}
+
+.hero-eng{
+  font-family:'Crimson Pro',serif;
+  font-size:clamp(1.6rem,5vw,3rem);
+  color:rgba(255,255,255,.85);
+  font-style:italic;
+  letter-spacing:1px;
+  animation:rise .9s .25s ease both;
+}
+
+.hero-tagline{
+  font-family:'Crimson Pro',serif;
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  color:rgba(255,255,255,.45);
+  font-style:italic;
+  margin:10px 0 4px;
+  animation:rise .9s .3s ease both;
+}
+
+.hero-location{
+  font-size:.75rem;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(212,160,23,.5);
+  margin-bottom:36px;
+  animation:rise .9s .35s ease both;
+}
+
+.hero-btns{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  animation:rise .9s .42s ease both;
+}
+.hbtn{
+  padding:14px 28px;
+  border-radius:2px;
+  font-weight:600;font-size:.82rem;
+  letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+  transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+  position:relative;overflow:hidden;
+}
+.hbtn::before{
+  content:'';
+  position:absolute;inset:0;
+  background:rgba(255,255,255,.1);
+  transform:translateX(-100%);
+  transition:transform .3s;
+}
+.hbtn:hover::before{transform:translateX(0);}
+.hbtn:hover{transform:translateY(-2px);}
+.hbtn-saffron{background:var(--saffron);color:#fff;box-shadow:0 4px 20px rgba(232,97,26,.4);}
+.hbtn-green{background:#1ea855;color:#fff;box-shadow:0 4px 20px rgba(30,168,85,.4);}
+.hbtn-outline{background:transparent;color:var(--turmeric);border:1.5px solid var(--turmeric);}
+
+/* Floating scroll arrow */
+.scroll-arrow{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:rgba(255,255,255,.2);font-size:.65rem;letter-spacing:3px;text-transform:uppercase;
+  animation:bob 2.5s ease-in-out infinite;
+}
+.scroll-arrow::after{
+  content:'';
+  width:1px;height:30px;
+  background:linear-gradient(180deg,rgba(212,160,23,.5),transparent);
+  animation:grow-line 2.5s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+@keyframes grow-line{0%,100%{transform:scaleY(1);}50%{transform:scaleY(1.5);}}
+@keyframes reveal{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:none;}}
+@keyframes rise{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+
+/* ═══════════════════════════════════════
+   TRADITIONAL BORDER / SECTION SEPARATORS
+═══════════════════════════════════════ */
+.trad-sep{
+  height:32px;
+  background:var(--darkbrown);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.trad-sep::before,.trad-sep::after{
+  content:'';
+  position:absolute;left:0;right:0;
+  height:1px;
+}
+.trad-sep::before{top:6px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.trad-sep::after{bottom:6px;background:linear-gradient(90deg,transparent,var(--copper),transparent);}
+.trad-sep-inner{
+  display:flex;align-items:center;gap:16px;
+  color:var(--turmeric);font-size:.9rem;
+}
+
+/* ═══════════════════════════════════════
+   FEATURE STRIP
+═══════════════════════════════════════ */
+.features{
+  background:var(--darkbrown);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  border-top:1px solid rgba(212,160,23,.15);
+}
+.feat-item{
+  padding:22px 16px;
+  text-align:center;
+  color:#fff;
+  border-right:1px solid rgba(255,255,255,.06);
+  transition:background .25s;
+  cursor:default;
+}
+.feat-item:last-child{border-right:none;}
+.feat-item:hover{background:rgba(212,160,23,.07);}
+.feat-icon{font-size:1.8rem;margin-bottom:7px;display:block;transition:transform .3s;}
+.feat-item:hover .feat-icon{transform:scale(1.15) rotate(-5deg);}
+.feat-title{font-size:.8rem;font-weight:600;display:block;margin-bottom:2px;}
+.feat-sub{font-size:.68rem;opacity:.55;}
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL UTILITY
+═══════════════════════════════════════ */
+.sr{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease;}
+.sr.visible{opacity:1;transform:none;}
+.sr-left{opacity:0;transform:translateX(-32px);transition:opacity .65s ease,transform .65s ease;}
+.sr-left.visible{opacity:1;transform:none;}
+.sr-right{opacity:0;transform:translateX(32px);transition:opacity .65s ease,transform .65s ease;}
+.sr-right.visible{opacity:1;transform:none;}
+
+/* ═══════════════════════════════════════
+   SECTION WRAPPERS
+═══════════════════════════════════════ */
+.sec{padding:80px 24px;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+
+.sec-head{margin-bottom:48px;}
+.sec-label{
+  font-size:.68rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--saffron);font-weight:600;display:flex;align-items:center;gap:10px;
+  margin-bottom:8px;
+}
+.sec-label::after{content:'';flex:1;max-width:40px;height:1px;background:var(--saffron);}
+.sec-title{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  line-height:1.1;
+  color:var(--darkbrown);
+}
+.sec-title .en{
+  font-family:'Crimson Pro',serif;
+  font-style:italic;
+  color:var(--saffron);
+  font-size:.65em;
+  display:block;
+  margin-top:4px;
+}
+.sec-divider{
+  display:flex;align-items:center;gap:12px;margin-top:16px;
+}
+.sec-divider-line{height:2px;width:50px;background:linear-gradient(90deg,var(--saffron),var(--turmeric));}
+.sec-divider-dot{width:6px;height:6px;border-radius:50%;background:var(--turmeric);}
+
+/* Inverted section (dark bg) */
+.sec-dark{background:var(--darkbrown);}
+.sec-dark .sec-title{color:var(--cream);}
+.sec-dark .sec-label{color:var(--turmeric);}
+.sec-dark .sec-label::after{background:var(--turmeric);}
+
+.sec-warm{background:var(--smoke);}
+
+/* ═══════════════════════════════════════
+   PRICING CARDS
+═══════════════════════════════════════ */
+.plan-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:24px;
+}
+
+.plan-card{
+  background:#fff;
+  border-radius:0;
+  overflow:hidden;
+  box-shadow:0 2px 24px rgba(30,15,5,.1);
+  position:relative;
+  transition:transform .3s,box-shadow .3s;
+  border:1px solid rgba(212,160,23,.15);
+}
+.plan-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(30,15,5,.18);
+}
+.plan-card.featured{
+  border-color:var(--saffron);
+  border-width:2px;
+}
+/* Corner ornament */
+.plan-card::before{
+  content:'';
+  position:absolute;top:0;right:0;
+  width:40px;height:40px;
+  background:linear-gradient(225deg,var(--saffron) 50%,transparent 50%);
+  opacity:.15;
+}
+.plan-card.featured::before{opacity:.4;}
+
+.plan-top{
+  padding:28px 28px 0;
+}
+.plan-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--saffron);color:#fff;
+  font-size:.62rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;padding:4px 10px;
+  border-radius:0;margin-bottom:14px;
+}
+.plan-icon-wrap{
+  width:56px;height:56px;
+  background:var(--parchment);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin-bottom:12px;
+  border:2px solid rgba(212,160,23,.2);
+}
+.plan-name{
+  font-family:'Crimson Pro',serif;
+  font-size:1.5rem;font-weight:600;
+  color:var(--darkbrown);
+}
+.plan-hindi{
+  font-family:'Tiro Devanagari Hindi',serif;
+  color:var(--saffron);font-size:.95rem;margin-top:2px;
+}
+
+.plan-price-row{
+  background:var(--darkbrown);
+  padding:18px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:20px;
+}
+.plan-price{
+  font-family:'Cinzel Decorative',serif;
+  font-size:2rem;color:var(--turmeric);
+}
+.plan-price-meta{color:rgba(255,255,255,.4);font-size:.75rem;line-height:1.5;}
+.plan-per-day{
+  text-align:right;
+}
+.plan-per-day strong{
+  display:block;
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.1rem;color:var(--turmeric);
+}
+.plan-per-day small{color:rgba(255,255,255,.38);font-size:.65rem;}
+
+.plan-rows{padding:20px 28px 24px;}
+.plan-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid rgba(30,15,5,.05);
+}
+.plan-row:last-child{border-bottom:none;}
+.plan-row-icon{flex-shrink:0;width:20px;text-align:center;font-size:.85rem;margin-top:1px;}
+.plan-row-text{font-size:.83rem;color:#555;line-height:1.55;}
+.plan-row-text strong{color:var(--darkbrown);}
+
+/* ═══════════════════════════════════════
+   CUSTOMIZE / POLICY BANNERS
+═══════════════════════════════════════ */
+.flex-banner{
+  display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--deepred),#4a0808);
+  border-radius:0;padding:30px 32px;
+  max-width:1100px;margin:28px auto 0;
+  box-shadow:0 6px 30px rgba(122,16,16,.35);
+  border-left:4px solid var(--turmeric);
+}
+.flex-banner .fb-icon{font-size:2.8rem;flex-shrink:0;}
+.flex-banner h3{
+  font-family:'Crimson Pro',serif;
+  font-size:1.35rem;font-weight:600;
+  color:var(--turmeric);margin-bottom:6px;
+}
+.flex-banner p{color:rgba(255,255,255,.65);font-size:.84rem;line-height:1.75;}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.tag{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:2px;
+  padding:4px 12px;font-size:.72rem;color:rgba(255,255,255,.8);
+}
+.tag.hot{background:var(--saffron);border-color:var(--saffron);color:#fff;}
+
+.aloo-banner{
+  background:linear-gradient(135deg,#fffbee,#fff0cc);
+  border:1.5px solid var(--turmeric);
+  padding:18px 24px;
+  max-width:1100px;margin:18px auto 0;
+  display:flex;gap:14px;align-items:flex-start;
+  border-left:4px solid var(--turmeric);
+}
+.aloo-banner h4{
+  font-family:'Crimson Pro',serif;
+  font-size:1.1rem;font-weight:600;
+  color:var(--deepred);margin-bottom:4px;
+}
+.aloo-banner p{font-size:.82rem;color:#555;line-height:1.7;}
+
+/* ═══════════════════════════════════════
+   MENU SECTION – TRADITIONAL CARDS
+═══════════════════════════════════════ */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:0;
+  border:1.5px solid rgba(212,160,23,.25);
+}
+.menu-card{
+  border-right:1.5px solid rgba(212,160,23,.25);
+  border-bottom:1.5px solid rgba(212,160,23,.25);
+  background:#fff;
+  transition:background .25s;
+}
+.menu-card:hover{background:var(--ivory);}
+/* Remove right/bottom borders on last in row */
+.menu-card:nth-child(3n){border-right:none;}
+
+.mc-head{
+  background:var(--darkbrown);
+  padding:16px 22px;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:2px solid var(--turmeric);
+}
+.mc-icon{font-size:2rem;}
+.mc-head h3{
+  font-family:'Crimson Pro',serif;
+  font-size:1.2rem;font-weight:600;
+  color:var(--turmeric);
+}
+.mc-head p{color:rgba(255,255,255,.4);font-size:.73rem;}
+.mc-body{padding:16px 22px;}
+.mc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;
+  border-bottom:1px dashed rgba(30,15,5,.08);
+}
+.mc-row:last-child{border-bottom:none;}
+.mc-name{font-size:.87rem;color:var(--darkbrown);font-weight:500;}
+.mc-name small{display:block;color:#999;font-size:.73rem;font-weight:400;}
+.mc-price{
+  font-family:'Cinzel Decorative',serif;
+  color:var(--saffron);font-size:.8rem;font-weight:700;
+  white-space:nowrap;
+}
+.vd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--leaf);margin-right:5px;}
+
+/* Thali card (dark) */
+.thali-bg{
+  background:linear-gradient(160deg,var(--darkbrown) 0%,var(--midbrown) 100%) !important;
+}
+.thali-bg .mc-body{padding:20px 22px;}
+.thali-title{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:1.5rem;color:var(--turmeric);
+  margin-bottom:4px;
+}
+.thali-sub{color:rgba(255,255,255,.35);font-size:.75rem;margin-bottom:16px;}
+.thali-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.ti{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(212,160,23,.15);
+  border-radius:4px;
+  padding:9px 11px;
+  display:flex;align-items:center;gap:8px;
+}
+.ti-icon{font-size:1.3rem;}
+.ti-label strong{display:block;font-size:.8rem;color:#fff;}
+.ti-label small{font-size:.68rem;color:rgba(255,255,255,.4);}
+.thali-note{
+  background:rgba(232,97,26,.12);
+  border:1px solid rgba(232,97,26,.25);
+  border-radius:3px;
+  padding:9px 12px;
+  font-size:.75rem;color:rgba(255,255,255,.6);
+  text-align:center;line-height:1.6;
+}
+
+/* Sunday card */
+.sunday-bg{
+  background:linear-gradient(160deg,#1a0505 0%,#3d1010 60%,#1a0505 100%) !important;
+  border:2px solid var(--turmeric) !important;
+}
+.sunday-bg .mc-body{padding:24px 22px;text-align:center;}
+.sun-glow{
+  font-size:3rem;
+  display:block;margin-bottom:12px;
+  filter:drop-shadow(0 0 10px rgba(212,160,23,.6));
+  animation:glow-pulse 3s ease-in-out infinite;
+}
+@keyframes glow-pulse{
+  0%,100%{filter:drop-shadow(0 0 10px rgba(212,160,23,.6));}
+  50%{filter:drop-shadow(0 0 20px rgba(232,97,26,.8));}
+}
+.sun-title{font-family:'Tiro Devanagari Hindi',serif;font-size:1.8rem;color:var(--turmeric);margin-bottom:4px;}
+.sun-sub{color:rgba(255,255,255,.35);font-size:.75rem;margin-bottom:16px;}
+.sun-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:14px;}
+.sun-tag{
+  background:rgba(212,160,23,.1);
+  border:1px solid rgba(212,160,23,.3);
+  border-radius:20px;padding:4px 11px;
+  font-size:.73rem;color:var(--turmeric);
+}
+.sun-tag.sp{background:var(--saffron);border-color:var(--saffron);color:#fff;}
+.sun-note{font-size:.76rem;color:rgba(255,255,255,.4);font-style:italic;line-height:1.6;}
+
+/* ═══════════════════════════════════════
+   WHATSAPP SECTION
+═══════════════════════════════════════ */
+.wa-wrap{
+  max-width:780px;margin:0 auto;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(37,211,102,.25);
+  padding:44px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.wa-wrap::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:#25D366;
+}
+.wa-big-icon{
+  font-size:4.5rem;margin-bottom:16px;
+  display:block;
+  animation:wa-bounce 3s ease-in-out infinite;
+  filter:drop-shadow(0 4px 12px rgba(37,211,102,.4));
+}
+@keyframes wa-bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.wa-title{
+  font-family:'Crimson Pro',serif;
+  font-size:1.7rem;font-weight:600;
+  color:#fff;margin-bottom:10px;
+}
+.wa-body{color:rgba(255,255,255,.55);font-size:.86rem;line-height:1.8;margin-bottom:20px;}
+.wa-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;}
+.wa-chip{
+  background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.2);
+  border-radius:2px;padding:5px 13px;font-size:.75rem;color:rgba(255,255,255,.75);
+}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#25D366;color:#fff;
+  padding:15px 36px;
+  font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;
+  transition:all .25s;
+  border-radius:0;
+  box-shadow:0 4px 20px rgba(37,211,102,.35);
+}
+.wa-btn:hover{background:#1ea855;transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,211,102,.5);}
+
+/* ═══════════════════════════════════════
+   CG SPECIALS
+═══════════════════════════════════════ */
+.cg-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:0;
+  border:1px solid rgba(212,160,23,.12);
+}
+.cg-card{
+  padding:28px 20px;text-align:center;
+  border-right:1px solid rgba(212,160,23,.12);
+  border-bottom:1px solid rgba(212,160,23,.12);
+  transition:background .3s;
+  cursor:default;
+}
+.cg-card:hover{background:rgba(232,97,26,.08);}
+.cg-icon{font-size:2.6rem;display:block;margin-bottom:12px;transition:transform .35s;}
+.cg-card:hover .cg-icon{transform:scale(1.2) rotate(-8deg);}
+.cg-name{
+  font-family:'Tiro Devanagari Hindi',serif;
+  color:var(--turmeric);font-size:1.15rem;margin-bottom:2px;
+}
+.cg-eng{color:rgba(255,255,255,.35);font-size:.74rem;margin-bottom:8px;}
+.cg-desc{color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.55;}
+
+/* ═══════════════════════════════════════
+   STUDENTS
+═══════════════════════════════════════ */
+.stu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+}
+.stu-card{
+  background:#fff;
+  border-top:3px solid var(--saffron);
+  padding:22px 18px;
+  text-align:center;
+  box-shadow:0 2px 14px rgba(30,15,5,.07);
+  transition:transform .25s,box-shadow .25s;
+}
+.stu-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(30,15,5,.14);}
+.stu-icon{font-size:2.3rem;display:block;margin-bottom:10px;}
+.stu-title{
+  font-family:'Crimson Pro',serif;
+  font-size:1rem;font-weight:600;
+  color:var(--darkbrown);margin-bottom:5px;
+}
+.stu-desc{font-size:.76rem;color:#888;line-height:1.55;}
+.stu-dist{
+  display:inline-block;
+  background:var(--smoke);
+  border-radius:2px;padding:3px 9px;
+  font-size:.68rem;color:var(--saffron);font-weight:600;
+  margin-top:9px;
+}
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+.about-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  border:1.5px solid rgba(212,160,23,.2);
+  overflow:hidden;
+}
+.about-text-col{
+  padding:48px 44px;
+  background:#fff;
+}
+.about-text-col p{color:#555;line-height:1.85;font-size:.9rem;margin-bottom:14px;}
+.about-stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap;}
+.about-stat strong{
+  display:block;
+  font-family:'Cinzel Decorative',serif;
+  font-size:2rem;color:var(--saffron);line-height:1;
+}
+.about-stat span{font-size:.7rem;color:#aaa;letter-spacing:1px;text-transform:uppercase;}
+
+.about-visual-col{
+  background:var(--darkbrown);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 36px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.about-visual-col::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(212,160,23,.08),transparent 70%);
+}
+.about-johar{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:2.6rem;color:var(--turmeric);
+  line-height:1.4;position:relative;z-index:1;
+}
+.about-cg-text{
+  color:var(--saffron);font-size:.8rem;font-weight:600;
+  margin:10px 0;position:relative;z-index:1;
+}
+.about-tagline-box{
+  background:rgba(232,97,26,.12);
+  border:1px solid rgba(232,97,26,.25);
+  padding:12px 18px;
+  margin-top:18px;
+  font-family:'Crimson Pro',serif;
+  font-size:1.1rem;font-style:italic;
+  color:rgba(255,255,255,.75);
+  position:relative;z-index:1;
+}
+.about-since{color:rgba(255,255,255,.3);font-size:.73rem;margin-top:10px;letter-spacing:1px;position:relative;z-index:1;}
+
+/* ═══════════════════════════════════════
+   TIMING
+═══════════════════════════════════════ */
+.timing-bg{
+  background:linear-gradient(135deg,var(--saffron) 0%,var(--deep-saffron) 100%);
+  position:relative;overflow:hidden;
+}
+.timing-bg::before{
+  content:'';
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    45deg,
+    transparent,transparent 30px,
+    rgba(255,255,255,.03) 30px,rgba(255,255,255,.03) 31px
+  );
+}
+.timing-inner{position:relative;z-index:1;}
+.timing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:900px;margin:0 auto;}
+.timing-card{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);
+  padding:24px 20px;text-align:center;color:#fff;
+  transition:background .25s,transform .25s;
+}
+.timing-card:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);}
+.tc-icon{font-size:2rem;margin-bottom:8px;display:block;}
+.tc-label{font-size:.8rem;font-weight:600;margin-bottom:4px;}
+.tc-time{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.1rem;color:rgba(255,255,255,.9);
+}
+.sec-title-light{color:#fff !important;}
+.sec-title-light .en{color:rgba(255,255,255,.6) !important;}
+.sec-label-light{color:rgba(255,255,255,.7) !important;}
+.sec-label-light::after{background:rgba(255,255,255,.5) !important;}
+.divider-light .sec-divider-line{background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.2)) !important;}
+.divider-light .sec-divider-dot{background:rgba(255,255,255,.6) !important;}
+
+/* ═══════════════════════════════════════
+   MAP SECTION
+═══════════════════════════════════════ */
+.map-frame{
+  max-width:1100px;margin:0 auto;
+  border:2px solid var(--turmeric);
+  overflow:hidden;
+  box-shadow:0 10px 50px rgba(30,15,5,.2);
+}
+.map-frame iframe{display:block;width:100%;height:420px;border:none;}
+.area-pills{
+  display:flex;flex-wrap:wrap;gap:8px;
+  max-width:1100px;margin:20px auto 0;
+}
+.area-pill{
+  background:#fff;
+  border:1.5px solid var(--turmeric);
+  padding:6px 15px;
+  font-size:.79rem;color:var(--darkbrown);font-weight:500;
+  display:flex;align-items:center;gap:6px;
+  transition:background .2s,color .2s;
+  cursor:default;
+}
+.area-pill:hover{background:var(--saffron);color:#fff;border-color:var(--saffron);}
+.area-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--saffron);flex-shrink:0;transition:background .2s;}
+.area-pill:hover .dot{background:#fff;}
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;border:1.5px solid rgba(212,160,23,.2);
+  overflow:hidden;
+}
+.contact-left{padding:44px 40px;background:#fff;}
+.contact-left .cl-title{
+  font-family:'Crimson Pro',serif;
+  font-size:1.35rem;font-weight:600;
+  color:var(--darkbrown);margin-bottom:24px;
+}
+.contact-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;}
+.contact-row .cr-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+.contact-row p{font-size:.85rem;color:#555;line-height:1.75;}
+.contact-row p strong{color:var(--darkbrown);display:block;}
+
+.promise-list{
+  background:var(--smoke);
+  padding:18px 20px;
+  border-left:3px solid var(--turmeric);
+  margin-top:8px;
+}
+.promise-list p{
+  font-size:.81rem;color:#555;
+  line-height:2;
+}
+
+.contact-right{
+  background:var(--darkbrown);
+  padding:44px 36px;
+  display:flex;flex-direction:column;gap:24px;
+}
+.call-box{text-align:center;padding:28px 20px;border:1px solid rgba(212,160,23,.2);}
+.call-box p{color:rgba(255,255,255,.45);font-size:.78rem;margin-bottom:10px;}
+.call-num{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1.6rem;color:var(--turmeric);
+  display:block;margin-bottom:4px;
+}
+.call-box .note{font-size:.7rem;color:rgba(255,255,255,.3);}
+.call-btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+.cbtn{
+  padding:11px 22px;font-weight:600;font-size:.8rem;
+  letter-spacing:.5px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all .2s;
+}
+.cbtn-saffron{background:var(--saffron);color:#fff;}
+.cbtn-green{background:#25D366;color:#fff;}
+.cbtn:hover{transform:translateY(-2px);}
+
+.wa-join-box{
+  border:1px solid rgba(37,211,102,.2);
+  padding:22px 20px;text-align:center;
+}
+.wa-join-box p{color:rgba(255,255,255,.45);font-size:.8rem;line-height:1.7;margin-bottom:14px;}
+.wa-join-box a{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#25D366;color:#fff;
+  padding:10px 22px;font-weight:600;font-size:.8rem;
+  text-decoration:none;transition:all .2s;
+}
+.wa-join-box a:hover{background:#1ea855;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:var(--darkbrown);
+  text-align:center;
+  padding:50px 24px 30px;
+  border-top:1px solid rgba(212,160,23,.12);
+}
+.footer-ornament{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin-bottom:20px;
+}
+.footer-ornament-line{height:1px;width:80px;background:linear-gradient(90deg,transparent,rgba(212,160,23,.4));}
+.footer-ornament-line.r{transform:scaleX(-1);}
+.footer-logo{
+  font-family:'Tiro Devanagari Hindi',serif;
+  font-size:2.2rem;color:var(--turmeric);
+  margin-bottom:6px;
+}
+.footer-tagline{
+  font-family:'Crimson Pro',serif;
+  font-style:italic;
+  color:rgba(255,255,255,.35);font-size:.95rem;
+  margin-bottom:4px;
+}
+footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
+.footer-rates{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  margin:14px 0;
+}
+.footer-rate{
+  font-size:.73rem;color:rgba(255,255,255,.3);
+  padding:4px 14px;border:1px solid rgba(255,255,255,.07);
+}
+.footer-bottom{
+  margin-top:24px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.footer-bottom p{color:rgba(255,255,255,.18);font-size:.7rem;}
+.footer-bottom a{color:var(--turmeric);text-decoration:none;font-weight:600;transition:color .2s;}
+.footer-bottom a:hover{color:var(--saffron);}
+
+/* ═══════════════════════════════════════
+   FLOATING WHATSAPP BUTTON
+═══════════════════════════════════════ */
+.float-wa{
+  position:fixed;bottom:24px;right:20px;z-index:500;
+  width:56px;height:56px;
+  background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;
+  box-shadow:0 4px 20px rgba(37,211,102,.5);
+  text-decoration:none;
+  animation:float-wa 4s ease-in-out infinite;
+  transition:transform .2s;
+}
+.float-wa:hover{transform:scale(1.1);}
+@keyframes float-wa{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5);}50%{box-shadow:0 8px 30px rgba(37,211,102,.7);}}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE – MOBILE FIRST
+═══════════════════════════════════════ */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .about-wrap,.contact-grid{grid-template-columns:1fr;}
+  .about-text-col,.about-visual-col,.contact-left,.contact-right{padding:36px 24px;}
+  .menu-card:nth-child(3n){border-right:1.5px solid rgba(212,160,23,.25);}
+  .menu-grid{grid-template-columns:1fr;}
+  .menu-card{border-right:none;}
+  .cg-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .sec{padding:56px 16px;}
+  .hero-inner{padding:50px 16px 70px;}
+  .plan-grid{grid-template-columns:1fr;}
+  .cg-grid{grid-template-columns:1fr 1fr;}
+  .stu-grid{grid-template-columns:1fr 1fr;}
+  .timing-grid{grid-template-columns:1fr 1fr;}
+  .wa-wrap{padding:30px 20px;}
+  .flex-banner{padding:24px 20px;}
+  .thali-grid{grid-template-columns:1fr 1fr;}
+  .footer-rates{flex-direction:column;align-items:center;}
+  .area-pills{gap:6px;}
+}
+@media(max-width:400px){
+  .stu-grid{grid-template-columns:1fr;}
+  .timing-grid{grid-template-columns:1fr 1fr;}
+  .cg-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919800000000" target="_blank" class="float-wa" title="WhatsApp us">💬</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" id="mobileClose">✕</span>
+  <a href="#pricing" onclick="closeMob()">Plans</a>
+  <a href="#menu" onclick="closeMob()">Menu</a>
+  <a href="#whatsapp" onclick="closeMob()">WhatsApp</a>
+  <a href="#students" onclick="closeMob()">Students</a>
+  <a href="#areas" onclick="closeMob()">Delivery</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<div class="rangoli-strip"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-dot"></div>
+    अमृत मेस
+  </div>
+  <ul class="nav-links">
+    <li><a href="#pricing">Plans</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#whatsapp">WhatsApp</a></li>
+    <li><a href="#students">Students</a></li>
+    <li><a href="#areas">Delivery</a></li>
+    <li><a href="#contact" class="nav-cta">📞 Call Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <!-- SVG mandala background -->
+  <div class="hero-mandala">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="195" stroke="#D4A017" stroke-width="1"/>
+      <circle cx="200" cy="200" r="160" stroke="#D4A017" stroke-width=".5"/>
+      <circle cx="200" cy="200" r="120" stroke="#E8611A" stroke-width="1"/>
+      <circle cx="200" cy="200" r="80" stroke="#D4A017" stroke-width=".5"/>
+      <circle cx="200" cy="200" r="40" stroke="#E8611A" stroke-width="1"/>
+      <!-- petals -->
+      <g stroke="#D4A017" stroke-width=".7" opacity=".8">
+        <line x1="200" y1="5" x2="200" y2="395"/>
+        <line x1="5" y1="200" x2="395" y2="200"/>
+        <line x1="60" y1="60" x2="340" y2="340"/>
+        <line x1="340" y1="60" x2="60" y2="340"/>
+        <line x1="30" y1="130" x2="370" y2="270"/>
+        <line x1="370" y1="130" x2="30" y2="270"/>
+        <line x1="130" y1="30" x2="270" y2="370"/>
+        <line x1="270" y1="30" x2="130" y2="370"/>
+      </g>
+      <!-- diamond accents -->
+      <g fill="#D4A017" opacity=".6">
+        <polygon points="200,20 207,27 200,34 193,27"/>
+        <polygon points="200,366 207,373 200,380 193,373"/>
+        <polygon points="20,200 27,207 34,200 27,193"/>
+        <polygon points="366,200 373,207 380,200 373,193"/>
+        <polygon points="200,80 205,85 200,90 195,85"/>
+        <polygon points="200,310 205,315 200,320 195,315"/>
+        <polygon points="80,200 85,205 90,200 85,195"/>
+        <polygon points="310,200 315,205 320,200 315,195"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- floating dots -->
+  <div class="hero-petal" style="top:15%;left:12%;animation-delay:0s;animation-duration:7s;"></div>
+  <div class="hero-petal" style="top:25%;right:15%;animation-delay:1s;animation-duration:9s;background:var(--saffron);"></div>
+  <div class="hero-petal" style="top:70%;left:8%;animation-delay:2s;animation-duration:8s;background:var(--deepred);"></div>
+  <div class="hero-petal" style="top:60%;right:10%;animation-delay:3s;animation-duration:6s;"></div>
+  <div class="hero-petal" style="top:80%;left:35%;animation-delay:1.5s;animation-duration:10s;background:var(--saffron);"></div>
+  <div class="hero-petal" style="top:10%;right:35%;animation-delay:2.5s;animation-duration:7.5s;"></div>
+  <div class="hero-beam"></div>
+
+  <div class="hero-inner">
+    <div class="hero-ornament">
+      <div class="hero-ornament-line"></div>
+      <div class="hero-ornament-text">🌿 शुद्ध शाकाहारी · Pure Veg</div>
+      <div class="hero-ornament-line r"></div>
+    </div>
+
+    <div class="hero-hindi">अमृत मेस</div>
+
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-icon">🍽️</div>
+      <div class="hero-divider-line r"></div>
+    </div>
+
+    <div class="hero-eng">Amrit Mess – Bhilai</div>
+    <div class="hero-tagline">"घर जैसा स्वाद, बाहर मिलता है"</div>
+    <div class="hero-location">📍 Nehru Nagar · Bhilai · Chhattisgarh · Since 2022–23</div>
+
+    <div class="hero-btns">
+      <a href="#pricing" class="hbtn hbtn-saffron">📋 Plans देखो</a>
+      <a href="https://wa.me/919800000000" target="_blank" class="hbtn hbtn-green">💬 Join Group</a>
+      <a href="#contact" class="hbtn hbtn-outline">📞 Call for Rate</a>
+    </div>
+  </div>
+
+  <div class="scroll-arrow">scroll</div>
+</section>
+
+<!-- FEATURE STRIP -->
+<div class="features">
+  <div class="feat-item"><span class="feat-icon">🍃</span><span class="feat-title">Pure Veg</span><span class="feat-sub">Shudh Shakahari</span></div>
+  <div class="feat-item"><span class="feat-icon">🔥</span><span class="feat-title">Roz Taza</span><span class="feat-sub">Fresh Every Day</span></div>
+  <div class="feat-item"><span class="feat-icon">🌾</span><span class="feat-title">CG Style</span><span class="feat-sub">Chhattisgarhi Masala</span></div>
+  <div class="feat-item"><span class="feat-icon">🥔</span><span class="feat-title">Aloo Guarantee</span><span class="feat-sub">Pasand nhi? Aloo!</span></div>
+  <div class="feat-item"><span class="feat-icon">🌟</span><span class="feat-title">Sunday Special</span><span class="feat-sub">Paneer+Puri+Pulao</span></div>
+  <div class="feat-item"><span class="feat-icon">💬</span><span class="feat-title">WhatsApp Updates</span><span class="feat-sub">Aaj ki sabzi live!</span></div>
+</div>
+
+<!-- ══════════ PRICING ══════════ -->
+<section class="sec sec-warm" id="pricing">
+  <div class="sec-inner">
+    <div class="sec-head sr">
+      <div class="sec-label">Monthly Plans</div>
+      <div class="sec-title">
+        मेस प्लान्स
+        <span class="en">Choose Your Plan</span>
+      </div>
+      <div class="sec-divider">
+        <div class="sec-divider-line"></div>
+        <div class="sec-divider-dot"></div>
+      </div>
+    </div>
+
+    <div class="plan-grid">
+      <!-- 3-Time -->
+      <div class="plan-card featured sr" style="transition-delay:.05s">
+        <div class="plan-top">
+          <div class="plan-badge">⭐ Most Popular</div>
+          <div class="plan-icon-wrap">🍽️</div>
+          <div class="plan-name">3 Time Plan</div>
+          <div class="plan-hindi">तीन वक्त का खाना</div>
+        </div>
+        <div class="plan-price-row">
+          <div>
+            <div class="plan-price">₹3,200</div>
+            <div class="plan-price-meta">/month</div>
+          </div>
+          <div class="plan-per-day">
+            <strong>~₹107</strong>
+            <small>per day</small>
+          </div>
+        </div>
+        <div class="plan-rows">
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Breakfast</strong> – 7:00–10:00 AM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Lunch</strong> – 12:00–3:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Dinner</strong> – 7:00–10:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">5 Roti + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🌟</span><div class="plan-row-text"><strong>Sunday Special</strong> – Paneer + Puri + Pulao</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🥔</span><div class="plan-row-text">Aloo sabzi on request anytime</div></div>
+          <div class="plan-row"><span class="plan-row-icon">💬</span><div class="plan-row-text">WhatsApp group – daily sabzi updates</div></div>
+          <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day flexible start available</div></div>
+        </div>
+      </div>
+
+      <!-- 2-Time -->
+      <div class="plan-card sr" style="transition-delay:.12s">
+        <div class="plan-top">
+          <div class="plan-icon-wrap">🍽️</div>
+          <div class="plan-name">2 Time Plan</div>
+          <div class="plan-hindi">Lunch + Dinner</div>
+        </div>
+        <div class="plan-price-row">
+          <div>
+            <div class="plan-price">₹2,800</div>
+            <div class="plan-price-meta">/month</div>
+          </div>
+          <div class="plan-per-day">
+            <strong>~₹93</strong>
+            <small>per day</small>
+          </div>
+        </div>
+        <div class="plan-rows">
+          <div class="plan-row"><span class="plan-row-icon">❌</span><div class="plan-row-text">Breakfast – <em>not included</em></div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Lunch</strong> – 12:00–3:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Dinner</strong> – 7:00–10:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">5 Roti + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🌟</span><div class="plan-row-text"><strong>Sunday Special</strong> – Paneer + Puri + Pulao</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🥔</span><div class="plan-row-text">Aloo sabzi on request anytime</div></div>
+          <div class="plan-row"><span class="plan-row-icon">💬</span><div class="plan-row-text">WhatsApp group – daily sabzi updates</div></div>
+          <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day flexible start available</div></div>
+        </div>
+      </div>
+
+      <!-- Breakfast -->
+      <div class="plan-card sr" style="transition-delay:.19s">
+        <div class="plan-top">
+          <div class="plan-icon-wrap">🌅</div>
+          <div class="plan-name">Breakfast Only</div>
+          <div class="plan-hindi">सिर्फ नाश्ता</div>
+        </div>
+        <div class="plan-price-row">
+          <div>
+            <div class="plan-price" style="font-size:1.4rem;display:flex;align-items:center;gap:6px;">📞 Call</div>
+            <div class="plan-price-meta">for current rate</div>
+          </div>
+          <div class="plan-per-day">
+            <strong style="font-size:.85rem;">Enquire</strong>
+            <small>us now!</small>
+          </div>
+        </div>
+        <div class="plan-rows">
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Breakfast Only</strong> – 7:00–10:00 AM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">❌</span><div class="plan-row-text">Lunch – not included</div></div>
+          <div class="plan-row"><span class="plan-row-icon">❌</span><div class="plan-row-text">Dinner – not included</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">Poha, Paratha, Idli, Cheela &amp; more</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">Special Masala Chai included</div></div>
+          <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day start available</div></div>
+          <div class="plan-row" style="margin-top:8px;">
+            <a href="tel:+919800000000" class="hbtn hbtn-saffron" style="padding:10px 18px;font-size:.77rem;width:100%;justify-content:center;">📞 Call for Rate</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flex Banner -->
+    <div class="flex-banner sr" style="transition-delay:.1s">
+      <div class="fb-icon">🗓️</div>
+      <div>
+        <h3>15-Day Flexible Start &amp; Custom Plans</h3>
+        <p>Month ke beech se bhi join kar sakte hain! <strong style="color:var(--turmeric);">1st ya 15th</strong> — dono se shuru ho sakta hai. PG, flat, hostel wale students ke liye plan customize bhi hoga. Ek call karo, baat karte hain!</p>
+        <div class="tag-row">
+          <span class="tag hot">📅 15-Day Start</span>
+          <span class="tag">🥔 Aloo Guarantee</span>
+          <span class="tag">🎓 Students</span>
+          <span class="tag">🏠 PG / Flat / Hostel</span>
+          <span class="tag">🌟 Sunday Special Free</span>
+          <span class="tag">💬 WhatsApp Group</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aloo Policy -->
+    <div class="aloo-banner sr">
+      <span style="font-size:2rem;flex-shrink:0;">🥔</span>
+      <div>
+        <h4>अमृत मेस की Aloo Policy – हमारा पक्का वादा! 🙏</h4>
+        <p>Agar koi bhi sabzi pasand nahi uss din — <strong>tension mat lo!</strong> Hum uss sabzi ki jagah <strong>aloo ki sabzi</strong> denge. Bas pehle bata dena. No compromise, ghar jaisa feel guaranteed!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trad-sep"><div class="trad-sep-inner">🌸 &nbsp; ॥ &nbsp; 🌸</div></div>
+
+<!-- ══════════ MENU ══════════ -->
+<section class="sec" id="menu" style="background:var(--ivory);">
+  <div class="sec-inner">
+    <div class="sec-head sr">
+      <div class="sec-label">Daily Menu</div>
+      <div class="sec-title">
+        रोज़ का खाना
+        <span class="en">Today's Meals</span>
+      </div>
+      <div class="sec-divider">
+        <div class="sec-divider-line"></div>
+        <div class="sec-divider-dot"></div>
+      </div>
+    </div>
+    <div class="menu-grid sr">
+      <!-- Breakfast -->
+      <div class="menu-card">
+        <div class="mc-head"><div class="mc-icon">🌅</div><div><h3>Breakfast नाश्ता</h3><p>7:00 AM – 10:00 AM</p></div></div>
+        <div class="mc-body">
+          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Poha Jalebi<small>Chhattisgarhi Style</small></div><div class="mc-price">₹30</div></div>
+          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Cheela / Idli Sambar<small>Rice Lentil Crepe</small></div><div class="mc-price">₹35</div></div>
+          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Aloo Paratha + Dahi<small>Butter &amp; Chutney</small></div><div class="mc-price">₹40</div></div>
+          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Paneer Bhurji + Roti<small>Masaledar</small></div><div class="mc-price">₹45</div></div>
+          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Masala Chai + Namkeen<small>Special Blend</small></div><div class="mc-price">₹15</div></div>
+        </div>
+      </div>
+
+      <!-- Daily Thali -->
+      <div class="menu-card thali-bg">
+        <div class="mc-head"><div class="mc-icon">🍽️</div><div><h3 style="color:var(--turmeric);">Daily थाली</h3><p>Lunch &amp; Dinner</p></div></div>
+        <div class="mc-body">
+          <div class="thali-title">रोज़ की थाली</div>
+          <div class="thali-sub">Har din yehi milega — fresh &amp; unlimited!</div>
+          <div class="thali-grid">
+            <div class="ti"><div class="ti-icon">🫓</div><div class="ti-label"><strong>5 Roti</strong><small>Gehu ki taza</small></div></div>
+            <div class="ti"><div class="ti-icon">🍚</div><div class="ti-label"><strong>Chawal</strong><small>Unlimited</small></div></div>
+            <div class="ti"><div class="ti-icon">🫕</div><div class="ti-label"><strong>Dal</strong><small>Tadka daily</small></div></div>
+            <div class="ti"><div class="ti-icon">🥬</div><div class="ti-label"><strong>Sabzi</strong><small>Seasonal / Aloo</small></div></div>
+            <div class="ti"><div class="ti-icon">🥗</div><div class="ti-label"><strong>Salad</strong><small>Daily</small></div></div>
+            <div class="ti"><div class="ti-icon">🫙</div><div class="ti-label"><strong>Achaar+Papad</strong><small>Daily</small></div></div>
+          </div>
+          <div class="thali-note">💬 Aaj ki sabzi WhatsApp group mein pata karo!<br/>Schedule fix nahi — taza &amp; seasonal milega.</div>
+        </div>
+      </div>
+
+      <!-- Sunday Special -->
+      <div class="menu-card sunday-bg">
+        <div class="mc-head" style="border-bottom-color:var(--turmeric);"><div class="mc-icon">🌟</div><div><h3>Sunday Special</h3><p>Every Sunday Night</p></div></div>
+        <div class="mc-body">
+          <span class="sun-glow">🌟</span>
+          <div class="sun-title">रविवार Special</div>
+          <div class="sun-sub">Har Sunday raat ka intezaar karo!</div>
+          <div class="sun-tags">
+            <span class="sun-tag sp">🫓 Puri</span>
+            <span class="sun-tag">🫕 Paneer Sabzi</span>
+            <span class="sun-tag sp">🍚 Fried Chawal / Pulao</span>
+            <span class="sun-tag">🥗 Raita</span>
+            <span class="sun-tag sp">🍮 Sweet Dish</span>
+            <span class="sun-tag">🥛 Chaas</span>
+          </div>
+          <div class="sun-note">✅ FREE included in all monthly plans!<br/>Paneer + Puri + Fried Chawal/Pulao 🎉</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trad-sep"><div class="trad-sep-inner">✦ &nbsp; ॥ &nbsp; ✦</div></div>
+
+<!-- ══════════ WHATSAPP ══════════ -->
+<section class="sec sec-dark" id="whatsapp">
+  <div class="sec-inner">
+    <div class="sec-head sr" style="text-align:center;">
+      <div class="sec-label" style="justify-content:center;color:rgba(37,211,102,.8);">Live Updates<span style="background:rgba(37,211,102,.5)"></span></div>
+      <div class="sec-title" style="color:#fff;text-align:center;">
+        WhatsApp Group
+        <span class="en" style="color:#25D366;">Aaj ki Sabzi Pata Karo</span>
+      </div>
+    </div>
+    <div class="wa-wrap sr">
+      <span class="wa-big-icon">💬</span>
+      <div class="wa-title">Amrit Mess WhatsApp Group</div>
+      <div class="wa-body">
+        Sabzi ka schedule fix nahi hota — <strong style="color:#25D366;">roz WhatsApp group mein update aata hai!</strong><br/>
+        Kya banega lunch mein, kya dinner mein — sab pehle group mein milega.<br/>
+        Join karo, informed raho, aur aloo sabzi bhi yahi request karo! 🙏
+      </div>
+      <div class="wa-chips">
+        <span class="wa-chip">🍽️ Aaj ki sabzi</span>
+        <span class="wa-chip">📅 Weekly hints</span>
+        <span class="wa-chip">🌟 Sunday confirm</span>
+        <span class="wa-chip">⚡ Timing updates</span>
+        <span class="wa-chip">🥔 Request Aloo</span>
+      </div>
+      <a href="https://wa.me/919800000000" target="_blank" class="wa-btn">💬 Join WhatsApp Group</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CG SPECIAL ══════════ -->
+<section class="sec sec-dark" id="special">
+  <div class="sec-inner">
+    <div class="sec-head sr">
+      <div class="sec-label" style="color:var(--turmeric);">Local Flavours<span style="background:var(--turmeric)"></span></div>
+      <div class="sec-title" style="color:var(--cream);">
+        छत्तीसगढ़ी स्पेशल
+        <span class="en" style="color:var(--turmeric);">Chhattisgarhi Dishes</span>
+      </div>
+      <div class="sec-divider">
+        <div class="sec-divider-line" style="background:linear-gradient(90deg,var(--turmeric),var(--saffron));"></div>
+        <div class="sec-divider-dot" style="background:var(--turmeric);"></div>
+      </div>
+    </div>
+    <div class="cg-grid sr">
+      <div class="cg-card"><span class="cg-icon">🧆</span><div class="cg-name">फरा / Fara</div><div class="cg-eng">Rice Flour Dumplings</div><p class="cg-desc">Steamed rice dumplings with chana dal filling — classic CG comfort.</p></div>
+      <div class="cg-card"><span class="cg-icon">🌽</span><div class="cg-name">बफौरी / Bafauri</div><div class="cg-eng">Steamed Besan Balls</div><p class="cg-desc">Soft besan snack with green chutney. Light, healthy &amp; delicious.</p></div>
+      <div class="cg-card"><span class="cg-icon">🍛</span><div class="cg-name">बोरे भात</div><div class="cg-eng">Fermented Rice</div><p class="cg-desc">Overnight soaked rice with onion &amp; green chilli — original CG meal.</p></div>
+      <div class="cg-card"><span class="cg-icon">🫘</span><div class="cg-name">चीला / Cheela</div><div class="cg-eng">Rice Lentil Crepes</div><p class="cg-desc">Crispy rice &amp; moong dal crepes — breakfast favourite.</p></div>
+      <div class="cg-card"><span class="cg-icon">🥘</span><div class="cg-name">ठेठरी / Thethri</div><div class="cg-eng">Crispy Fried Snack</div><p class="cg-desc">Spiced rice flour fritters, beloved CG festival snack.</p></div>
+      <div class="cg-card"><span class="cg-icon">🍬</span><div class="cg-name">खुरमी / Khurmi</div><div class="cg-eng">Sweet Fried Cookies</div><p class="cg-desc">Wheat &amp; jaggery biscuits — Teeja &amp; Navratri special of CG.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="trad-sep"><div class="trad-sep-inner">🌸 &nbsp; ॥ &nbsp; 🌸</div></div>
+
+<!-- ══════════ STUDENTS ══════════ -->
+<section class="sec sec-warm" id="students">
+  <div class="sec-inner">
+    <div class="sec-head sr">
+      <div class="sec-label">Specially Serving</div>
+      <div class="sec-title">
+        Students &amp; Nearby Areas
+        <span class="en">PW · Aakash · PG · Hostel</span>
+      </div>
+      <div class="sec-divider"><div class="sec-divider-line"></div><div class="sec-divider-dot"></div></div>
+    </div>
+    <div class="stu-grid sr">
+      <div class="stu-card"><span class="stu-icon">📚</span><div class="stu-title">Physics Wallah (PW)</div><p class="stu-desc">Students at PW Vidyapeeth Bhilai — ghar jaisa khana, coaching ke baad energy refuel!</p><span class="stu-dist">📍 Nehru Nagar</span></div>
+      <div class="stu-card"><span class="stu-icon">🧪</span><div class="stu-title">Aakash Institute</div><p class="stu-desc">JEE / NEET students — affordable, healthy daily tiffin or mess plan available.</p><span class="stu-dist">📍 Bhilai Area</span></div>
+      <div class="stu-card"><span class="stu-icon">🏠</span><div class="stu-title">PG &amp; Flat Wale</div><p class="stu-desc">Khud banana mushkil? Tiffin ghar tak. Fresh, daily, affordable — ghar jaisa!</p><span class="stu-dist">📍 All served areas</span></div>
+      <div class="stu-card"><span class="stu-icon">🏢</span><div class="stu-title">Hostel Residents</div><p class="stu-desc">Hostel ka khana bore? Daily subscription ya 15-day plan se switch karo!</p><span class="stu-dist">📍 Nearby areas</span></div>
+      <div class="stu-card"><span class="stu-icon">🌳</span><div class="stu-title">Green Valley</div><p class="stu-desc">Near Nehru Nagar — delivery available. Call to confirm your lane.</p><span class="stu-dist">📍 Nehru Nagar nearby</span></div>
+      <div class="stu-card"><span class="stu-icon">🏘️</span><div class="stu-title">Dixit Colony</div><p class="stu-desc">Dixit Colony &amp; Smriti Nagar — tiffin &amp; mess plan available!</p><span class="stu-dist">📍 Dixit Colony</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="sec" style="padding:0;" id="about">
+  <div class="sec-inner" style="max-width:100%;padding:0;">
+    <div class="about-wrap">
+      <div class="about-text-col sr-left">
+        <div class="sec-label">Our Story</div>
+        <div class="sec-title">हमारे बारे में<span class="en">About Amrit Mess</span></div>
+        <div class="sec-divider" style="margin-bottom:24px;"><div class="sec-divider-line"></div><div class="sec-divider-dot"></div></div>
+        <p>Amrit Mess started <strong>2–3 saal pehle</strong> Bhilai mein ek simple idea ke saath — jo log PG, flat ya hostel mein rehte hain, unhe bhi <strong>ghar jaisa khana</strong> milna chahiye, affordable price mein.</p>
+        <p>Hum Chhattisgarhi aur North Indian dono style ka khana banate hain — ghar ke masale, desi ghee aur taza sabziyon ke saath. Koi artificial flavour nahi, sirf sachcha swad.</p>
+        <p>PW aur Aakash ke students se lekar nearby PG &amp; flat wale — <strong>Amrit Mess Bhilai ka apna mess!</strong></p>
+        <div class="about-stats">
+          <div class="about-stat"><strong>2–3</strong><span>Years Serving</span></div>
+          <div class="about-stat"><strong>500+</strong><span>Happy Customers</span></div>
+          <div class="about-stat"><strong>100%</strong><span>Pure Veg</span></div>
+        </div>
+      </div>
+      <div class="about-visual-col sr-right">
+        <div class="about-johar">जय जोहार<br/>🙏<br/>छत्तीसगढ़</div>
+        <div class="about-cg-text">Jai Johar – Chhattisgarh ki Pehchaan</div>
+        <div class="about-tagline-box">"घर जैसा स्वाद, बाहर मिलता है"</div>
+        <div class="about-since">Chhattisgarhi spices · Desi ghee · Taza roz · No artificial flavours</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TIMING ══════════ -->
+<section class="sec timing-bg">
+  <div class="timing-inner sec-inner">
+    <div class="sec-head sr" style="text-align:center;">
+      <div class="sec-label sec-label-light" style="justify-content:center;">Timings<span style="background:rgba(255,255,255,.5)"></span></div>
+      <div class="sec-title sec-title-light" style="text-align:center;">
+        समय – Opening Hours
+        <span class="en" style="color:rgba(255,255,255,.6);">Mon – Sun</span>
+      </div>
+      <div class="sec-divider divider-light" style="justify-content:center;margin-bottom:36px;">
+        <div class="sec-divider-line" style="background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.2));"></div>
+        <div class="sec-divider-dot" style="background:rgba(255,255,255,.6);"></div>
+      </div>
+    </div>
+    <div class="timing-grid sr">
+      <div class="timing-card"><span class="tc-icon">🌅</span><div class="tc-label">Breakfast नाश्ता</div><div class="tc-time">7:00 – 10:00</div></div>
+      <div class="timing-card"><span class="tc-icon">🌞</span><div class="tc-label">Lunch दोपहर</div><div class="tc-time">12:00 – 3:00</div></div>
+      <div class="timing-card"><span class="tc-icon">🌙</span><div class="tc-label">Dinner रात</div><div class="tc-time">7:00 – 10:00</div></div>
+      <div class="timing-card" style="border-color:rgba(255,255,255,.4);">
+        <span class="tc-icon">🌟</span>
+        <div class="tc-label">Sunday Special</div>
+        <div class="tc-time" style="font-size:.85rem;line-height:1.4;">Paneer+Puri<br/>+Pulao!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MAP ══════════ -->
+<section class="sec sec-warm" id="areas">
+  <div class="sec-inner">
+    <div class="sec-head sr">
+      <div class="sec-label">Delivery Zones</div>
+      <div class="sec-title">
+        हम यहाँ Serve करते हैं
+        <span class="en">Our Delivery Areas</span>
+      </div>
+      <div class="sec-divider"><div class="sec-divider-line"></div><div class="sec-divider-dot"></div></div>
+    </div>
+    <div class="map-frame sr">
+      <iframe
+        title="Amrit Mess Delivery Area – Bhilai Nehru Nagar"
+        loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29423.45!2d81.3226194!3d21.2014478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a293afc7ef1e89b%3A0x8af565d0d06465ec!2sPhysics%20Wallah%20Vidyapeeth%20Bhilai!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin">
+      </iframe>
+    </div>
+    <div class="area-pills sr" style="transition-delay:.1s">
+      <div class="area-pill"><span class="dot"></span>Nehru Nagar</div>
+      <div class="area-pill"><span class="dot"></span>Smriti Nagar</div>
+      <div class="area-pill"><span class="dot"></span>Green Valley</div>
+      <div class="area-pill"><span class="dot"></span>Dixit Colony</div>
+      <div class="area-pill"><span class="dot"></span>Supela</div>
+      <div class="area-pill"><span class="dot"></span>Sector 6</div>
+      <div class="area-pill"><span class="dot"></span>Sector 9 / 10</div>
+      <div class="area-pill"><span class="dot"></span>Civic Centre</div>
+      <div class="area-pill"><span class="dot"></span>BSP Colony</div>
+      <div class="area-pill" style="border-color:var(--saffron);color:var(--saffron);"><span class="dot" style="background:var(--saffron);"></span>Other? Call!</div>
+    </div>
+    <p style="max-width:1100px;margin:14px auto 0;font-size:.77rem;color:#888;text-align:center;">
+      🎓 Specially serving students near <strong>Physics Wallah (PW)</strong> &amp; <strong>Aakash Institute</strong>. Delivery charge may apply. Call to confirm.
+    </p>
+  </div>
+</section>
+
+<div class="trad-sep"><div class="trad-sep-inner">✦ &nbsp; ॥ &nbsp; ✦</div></div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="sec" id="contact" style="background:var(--ivory);padding-top:0;padding-bottom:0;">
+  <div style="max-width:1100px;margin:0 auto;padding:80px 24px;">
+    <div class="sec-head sr">
+      <div class="sec-label">Reach Us</div>
+      <div class="sec-title">पता &amp; Contact<span class="en">Get in Touch</span></div>
+      <div class="sec-divider"><div class="sec-divider-line"></div><div class="sec-divider-dot"></div></div>
+    </div>
+    <div class="contact-grid sr">
+      <div class="contact-left">
+        <div class="cl-title">📍 Address &amp; Plan Details</div>
+        <div class="contact-row">
+          <div class="cr-icon">📍</div>
+          <p><strong>Address</strong>Nehru Nagar Area, Bhilai,<br/>Chhattisgarh – 490020<br/><span style="font-size:.73rem;color:#bbb;">(Near Physics Wallah &amp; Aakash Institute)</span></p>
+        </div>
+        <div class="contact-row">
+          <div class="cr-icon">🕐</div>
+          <p><strong>Tiffin Cut-off</strong>Before 9 AM → Lunch<br/>Before 5 PM → Dinner</p>
+        </div>
+        <div class="contact-row">
+          <div class="cr-icon">📋</div>
+          <p><strong>Plans</strong>3-Time: ₹3,200/month<br/>2-Time (Lunch+Dinner): ₹2,800/month<br/>Breakfast Only: 📞 Call for rate<br/>15-day flexible start available</p>
+        </div>
+        <div class="promise-list">
+          <p>
+            🥔 Koi sabzi pasand nahi? <strong>Aloo milegi!</strong><br/>
+            🗓️ 15 din se shuru karna? <strong>Possible!</strong><br/>
+            🌟 Sunday ko special dinner — <strong>Free!</strong><br/>
+            💬 Aaj ki sabzi — <strong>WhatsApp group mein!</strong><br/>
+            🏡 <strong>Ghar jaisa swad, bahar milta hai.</strong>
+          </p>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="call-box">
+          <p>📞 Call / WhatsApp for Rate &amp; Booking</p>
+          <span class="call-num">+91 98XXX XXXXX</span>
+          <span class="call-num" style="font-size:1.2rem;">+91 94XXX XXXXX</span>
+          <div class="note">Available 7 AM – 10 PM · Mon – Sun</div>
+          <div class="call-btns">
+            <a href="tel:+919800000000" class="cbtn cbtn-saffron">📞 Call Now</a>
+            <a href="https://wa.me/919800000000" target="_blank" class="cbtn cbtn-green">💬 WhatsApp</a>
+          </div>
+        </div>
+        <div class="wa-join-box">
+          <p>Daily sabzi updates &amp; announcements aate hain group mein. Join karo, informed raho!</p>
+          <a href="https://wa.me/919800000000" target="_blank">💬 Join WhatsApp Group</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-ornament">
+    <div class="footer-ornament-line"></div>
+    <span style="color:var(--turmeric);font-size:1.2rem;">🍛</span>
+    <div class="footer-ornament-line r"></div>
+  </div>
+  <div class="footer-logo">अमृत मेस</div>
+  <div class="footer-tagline">"घर जैसा स्वाद, बाहर मिलता है"</div>
+  <p>Amrit Mess, Bhilai – Authentic Indian &amp; Chhattisgarhi Pure Veg Cuisine</p>
+  <div class="footer-rates">
+    <span class="footer-rate">3-Time ₹3,200/mo</span>
+    <span class="footer-rate">2-Time ₹2,800/mo</span>
+    <span class="footer-rate">Breakfast – Call</span>
+    <span class="footer-rate">15-Day Flexible Start</span>
+  </div>
+  <p style="font-size:.72rem;color:rgba(255,255,255,.2);">Nehru Nagar · Smriti Nagar · Green Valley · Dixit Colony · Supela &amp; nearby Bhilai</p>
+  <p style="margin-top:10px;font-size:.78rem;">Made with ❤️ in Bhilai &nbsp;|&nbsp; जय जोहार 🌾</p>
+  <div class="footer-bottom">
+    <p>Website designed &amp; developed by <a href="https://rounakdadsena.vercel.app/" target="_blank">Rounak Dadsena</a> 🚀</p>
+  </div>
+</footer>
+<div class="rangoli-strip"></div>
+
+<script>
+// ── Mobile menu
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+const cls = document.getElementById('mobileClose');
+ham.addEventListener('click',()=>mob.classList.add('open'));
+cls.addEventListener('click',()=>mob.classList.remove('open'));
+function closeMob(){mob.classList.remove('open');}
+
+// ── Scroll reveal
+const revealEls = document.querySelectorAll('.sr,.sr-left,.sr-right');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+revealEls.forEach(el=>observer.observe(el));
+
+// ── Nav active link highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-120) cur=s.id;
+  });
+  navAs.forEach(a=>{
+    a.style.color = a.getAttribute('href')==='#'+cur ? 'var(--turmeric)' : '';
+  });
+},{ passive:true });
+</script>
+</body>
+</html>
