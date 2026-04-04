@@ -446,6 +446,16 @@ nav::before{
 }
 .plan-card.featured::before{opacity:.4;}
 
+/* Non-veg card styling */
+.plan-card.nonveg{
+  border-color:#8B0000;
+  border-width:2px;
+}
+.plan-card.nonveg::before{
+  background:linear-gradient(225deg,#8B0000 50%,transparent 50%);
+  opacity:.3;
+}
+
 .plan-top{
   padding:28px 28px 0;
 }
@@ -456,6 +466,7 @@ nav::before{
   text-transform:uppercase;padding:4px 10px;
   border-radius:0;margin-bottom:14px;
 }
+.plan-badge.nonveg-badge{background:#8B0000;}
 .plan-icon-wrap{
   width:56px;height:56px;
   background:var(--parchment);
@@ -480,6 +491,7 @@ nav::before{
   display:flex;align-items:center;justify-content:space-between;
   margin-top:20px;
 }
+.plan-price-row.nonveg-price{background:#2a0000;}
 .plan-price{
   font-family:'Cinzel Decorative',serif;
   font-size:2rem;color:var(--turmeric);
@@ -532,6 +544,7 @@ nav::before{
   padding:4px 12px;font-size:.72rem;color:rgba(255,255,255,.8);
 }
 .tag.hot{background:var(--saffron);border-color:var(--saffron);color:#fff;}
+.tag.meat{background:#8B0000;border-color:#8B0000;color:#fff;}
 
 .aloo-banner{
   background:linear-gradient(135deg,#fffbee,#fff0cc);
@@ -564,7 +577,6 @@ nav::before{
   transition:background .25s;
 }
 .menu-card:hover{background:var(--ivory);}
-/* Remove right/bottom borders on last in row */
 .menu-card:nth-child(3n){border-right:none;}
 
 .mc-head{
@@ -595,6 +607,7 @@ nav::before{
   white-space:nowrap;
 }
 .vd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--leaf);margin-right:5px;}
+.nvd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8B0000;margin-right:5px;}
 
 /* Thali card (dark) */
 .thali-bg{
@@ -701,32 +714,6 @@ nav::before{
   box-shadow:0 4px 20px rgba(37,211,102,.35);
 }
 .wa-btn:hover{background:#1ea855;transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,211,102,.5);}
-
-/* ═══════════════════════════════════════
-   CG SPECIALS
-═══════════════════════════════════════ */
-.cg-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:0;
-  border:1px solid rgba(212,160,23,.12);
-}
-.cg-card{
-  padding:28px 20px;text-align:center;
-  border-right:1px solid rgba(212,160,23,.12);
-  border-bottom:1px solid rgba(212,160,23,.12);
-  transition:background .3s;
-  cursor:default;
-}
-.cg-card:hover{background:rgba(232,97,26,.08);}
-.cg-icon{font-size:2.6rem;display:block;margin-bottom:12px;transition:transform .35s;}
-.cg-card:hover .cg-icon{transform:scale(1.2) rotate(-8deg);}
-.cg-name{
-  font-family:'Tiro Devanagari Hindi',serif;
-  color:var(--turmeric);font-size:1.15rem;margin-bottom:2px;
-}
-.cg-eng{color:rgba(255,255,255,.35);font-size:.74rem;margin-bottom:8px;}
-.cg-desc{color:rgba(255,255,255,.55);font-size:.78rem;line-height:1.55;}
 
 /* ═══════════════════════════════════════
    STUDENTS
@@ -1022,13 +1009,11 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
   .menu-card:nth-child(3n){border-right:1.5px solid rgba(212,160,23,.25);}
   .menu-grid{grid-template-columns:1fr;}
   .menu-card{border-right:none;}
-  .cg-grid{grid-template-columns:repeat(2,1fr);}
 }
 @media(max-width:600px){
   .sec{padding:56px 16px;}
   .hero-inner{padding:50px 16px 70px;}
   .plan-grid{grid-template-columns:1fr;}
-  .cg-grid{grid-template-columns:1fr 1fr;}
   .stu-grid{grid-template-columns:1fr 1fr;}
   .timing-grid{grid-template-columns:1fr 1fr;}
   .wa-wrap{padding:30px 20px;}
@@ -1040,14 +1025,13 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
 @media(max-width:400px){
   .stu-grid{grid-template-columns:1fr;}
   .timing-grid{grid-template-columns:1fr 1fr;}
-  .cg-grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
 <body>
 
 <!-- FLOATING WHATSAPP -->
-<a href="https://wa.me/919800000000" target="_blank" class="float-wa" title="WhatsApp us">💬</a>
+<a href="https://wa.me/919406258404" target="_blank" class="float-wa" title="WhatsApp us">💬</a>
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
@@ -1083,7 +1067,6 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
 
 <!-- ══════════ HERO ══════════ -->
 <section class="hero">
-  <!-- SVG mandala background -->
   <div class="hero-mandala">
     <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="200" cy="200" r="195" stroke="#D4A017" stroke-width="1"/>
@@ -1091,7 +1074,6 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
       <circle cx="200" cy="200" r="120" stroke="#E8611A" stroke-width="1"/>
       <circle cx="200" cy="200" r="80" stroke="#D4A017" stroke-width=".5"/>
       <circle cx="200" cy="200" r="40" stroke="#E8611A" stroke-width="1"/>
-      <!-- petals -->
       <g stroke="#D4A017" stroke-width=".7" opacity=".8">
         <line x1="200" y1="5" x2="200" y2="395"/>
         <line x1="5" y1="200" x2="395" y2="200"/>
@@ -1102,7 +1084,6 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
         <line x1="130" y1="30" x2="270" y2="370"/>
         <line x1="270" y1="30" x2="130" y2="370"/>
       </g>
-      <!-- diamond accents -->
       <g fill="#D4A017" opacity=".6">
         <polygon points="200,20 207,27 200,34 193,27"/>
         <polygon points="200,366 207,373 200,380 193,373"/>
@@ -1116,7 +1097,6 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
     </svg>
   </div>
 
-  <!-- floating dots -->
   <div class="hero-petal" style="top:15%;left:12%;animation-delay:0s;animation-duration:7s;"></div>
   <div class="hero-petal" style="top:25%;right:15%;animation-delay:1s;animation-duration:9s;background:var(--saffron);"></div>
   <div class="hero-petal" style="top:70%;left:8%;animation-delay:2s;animation-duration:8s;background:var(--deepred);"></div>
@@ -1128,7 +1108,7 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
   <div class="hero-inner">
     <div class="hero-ornament">
       <div class="hero-ornament-line"></div>
-      <div class="hero-ornament-text">🌿 शुद्ध शाकाहारी · Pure Veg</div>
+      <div class="hero-ornament-text">🌿 Veg &amp; Non-Veg · Daily Fresh</div>
       <div class="hero-ornament-line r"></div>
     </div>
 
@@ -1141,13 +1121,13 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
     </div>
 
     <div class="hero-eng">Amrit Mess – Bhilai</div>
-    <div class="hero-tagline">"घर जैसा स्वाद, बाहर मिलता है"</div>
-    <div class="hero-location">📍 Nehru Nagar · Bhilai · Chhattisgarh · Since 2022–23</div>
+    <div class="hero-tagline">"घर जैसा खाना अब बाहर"</div>
+    <div class="hero-location">📍 Nehru Nagar East · Bhilai · Chhattisgarh · Since Jan 2025</div>
 
     <div class="hero-btns">
       <a href="#pricing" class="hbtn hbtn-saffron">📋 Plans देखो</a>
-      <a href="https://wa.me/919800000000" target="_blank" class="hbtn hbtn-green">💬 Join Group</a>
-      <a href="#contact" class="hbtn hbtn-outline">📞 Call for Rate</a>
+      <a href="https://wa.me/919406258404" target="_blank" class="hbtn hbtn-green">💬 Join Group</a>
+      <a href="tel:+919893211771" class="hbtn hbtn-outline">📞 Call Now</a>
     </div>
   </div>
 
@@ -1156,7 +1136,7 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
 
 <!-- FEATURE STRIP -->
 <div class="features">
-  <div class="feat-item"><span class="feat-icon">🍃</span><span class="feat-title">Pure Veg</span><span class="feat-sub">Shudh Shakahari</span></div>
+  <div class="feat-item"><span class="feat-icon">🍃</span><span class="feat-title">Veg + Non-Veg</span><span class="feat-sub">Sab ke liye plan</span></div>
   <div class="feat-item"><span class="feat-icon">🔥</span><span class="feat-title">Roz Taza</span><span class="feat-sub">Fresh Every Day</span></div>
   <div class="feat-item"><span class="feat-icon">🌾</span><span class="feat-title">CG Style</span><span class="feat-sub">Chhattisgarhi Masala</span></div>
   <div class="feat-item"><span class="feat-icon">🥔</span><span class="feat-title">Aloo Guarantee</span><span class="feat-sub">Pasand nhi? Aloo!</span></div>
@@ -1179,43 +1159,51 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
       </div>
     </div>
 
-    <div class="plan-grid">
-      <!-- 3-Time -->
-      <div class="plan-card featured sr" style="transition-delay:.05s">
+    <!-- VEG PLANS HEADING -->
+    <div style="margin-bottom:18px;">
+      <span style="display:inline-flex;align-items:center;gap:8px;background:var(--leaf);color:#fff;padding:6px 16px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
+        🍃 VEG PLANS
+      </span>
+    </div>
+
+    <div class="plan-grid" style="margin-bottom:40px;">
+
+      <!-- Normal Veg -->
+      <div class="plan-card sr" style="transition-delay:.05s">
         <div class="plan-top">
-          <div class="plan-badge">⭐ Most Popular</div>
+          <div class="plan-badge">🍃 Veg</div>
           <div class="plan-icon-wrap">🍽️</div>
-          <div class="plan-name">3 Time Plan</div>
-          <div class="plan-hindi">तीन वक्त का खाना</div>
+          <div class="plan-name">Normal Thali</div>
+          <div class="plan-hindi">सादी थाली</div>
         </div>
         <div class="plan-price-row">
           <div>
-            <div class="plan-price">₹3,200</div>
+            <div class="plan-price">₹2,500</div>
             <div class="plan-price-meta">/month</div>
           </div>
           <div class="plan-per-day">
-            <strong>~₹107</strong>
+            <strong>~₹83</strong>
             <small>per day</small>
           </div>
         </div>
         <div class="plan-rows">
-          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Breakfast</strong> – 7:00–10:00 AM</div></div>
           <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Lunch</strong> – 12:00–3:00 PM</div></div>
           <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Dinner</strong> – 7:00–10:00 PM</div></div>
-          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">5 Roti + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>4 Roti</strong> + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">❌</span><div class="plan-row-text" style="color:#aaa;">No ghee or butter</div></div>
           <div class="plan-row"><span class="plan-row-icon">🌟</span><div class="plan-row-text"><strong>Sunday Special</strong> – Paneer + Puri + Pulao</div></div>
-          <div class="plan-row"><span class="plan-row-icon">🥔</span><div class="plan-row-text">Aloo sabzi on request anytime</div></div>
           <div class="plan-row"><span class="plan-row-icon">💬</span><div class="plan-row-text">WhatsApp group – daily sabzi updates</div></div>
           <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day flexible start available</div></div>
         </div>
       </div>
 
-      <!-- 2-Time -->
-      <div class="plan-card sr" style="transition-delay:.12s">
+      <!-- Premium Veg -->
+      <div class="plan-card featured sr" style="transition-delay:.12s">
         <div class="plan-top">
+          <div class="plan-badge">⭐ Premium Veg</div>
           <div class="plan-icon-wrap">🍽️</div>
-          <div class="plan-name">2 Time Plan</div>
-          <div class="plan-hindi">Lunch + Dinner</div>
+          <div class="plan-name">Premium Thali</div>
+          <div class="plan-hindi">प्रीमियम थाली</div>
         </div>
         <div class="plan-price-row">
           <div>
@@ -1228,46 +1216,88 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
           </div>
         </div>
         <div class="plan-rows">
-          <div class="plan-row"><span class="plan-row-icon">❌</span><div class="plan-row-text">Breakfast – <em>not included</em></div></div>
           <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Lunch</strong> – 12:00–3:00 PM</div></div>
           <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Dinner</strong> – 7:00–10:00 PM</div></div>
-          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">5 Roti + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>5 Roti</strong> + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Ghee &amp; Butter</strong> included daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🥔</span><div class="plan-row-text"><strong>Aloo Guarantee</strong> – sabzi pasand nahi? Aloo milegi!</div></div>
           <div class="plan-row"><span class="plan-row-icon">🌟</span><div class="plan-row-text"><strong>Sunday Special</strong> – Paneer + Puri + Pulao</div></div>
-          <div class="plan-row"><span class="plan-row-icon">🥔</span><div class="plan-row-text">Aloo sabzi on request anytime</div></div>
           <div class="plan-row"><span class="plan-row-icon">💬</span><div class="plan-row-text">WhatsApp group – daily sabzi updates</div></div>
           <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day flexible start available</div></div>
         </div>
       </div>
+    </div>
 
-      <!-- Breakfast -->
-      <div class="plan-card sr" style="transition-delay:.19s">
+    <!-- NON-VEG PLANS HEADING -->
+    <div style="margin-bottom:18px;">
+      <span style="display:inline-flex;align-items:center;gap:8px;background:#8B0000;color:#fff;padding:6px 16px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
+        🍗 NON-VEG PLANS
+      </span>
+    </div>
+
+    <div class="plan-grid">
+
+      <!-- Normal Non-Veg -->
+      <div class="plan-card nonveg sr" style="transition-delay:.05s">
         <div class="plan-top">
-          <div class="plan-icon-wrap">🌅</div>
-          <div class="plan-name">Breakfast Only</div>
-          <div class="plan-hindi">सिर्फ नाश्ता</div>
+          <div class="plan-badge nonveg-badge">🍗 Non-Veg</div>
+          <div class="plan-icon-wrap" style="background:#fff0f0;border-color:rgba(139,0,0,.2);">🍗</div>
+          <div class="plan-name">Non-Veg Normal</div>
+          <div class="plan-hindi">नॉन-वेज सादा</div>
         </div>
-        <div class="plan-price-row">
+        <div class="plan-price-row nonveg-price">
           <div>
-            <div class="plan-price" style="font-size:1.4rem;display:flex;align-items:center;gap:6px;">📞 Call</div>
-            <div class="plan-price-meta">for current rate</div>
+            <div class="plan-price">₹2,800</div>
+            <div class="plan-price-meta">/month</div>
           </div>
           <div class="plan-per-day">
-            <strong style="font-size:.85rem;">Enquire</strong>
-            <small>us now!</small>
+            <strong>~₹93</strong>
+            <small>per day</small>
           </div>
         </div>
         <div class="plan-rows">
-          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Breakfast Only</strong> – 7:00–10:00 AM</div></div>
-          <div class="plan-row"><span class="plan-row-icon">❌</span><div class="plan-row-text">Lunch – not included</div></div>
-          <div class="plan-row"><span class="plan-row-icon">❌</span><div class="plan-row-text">Dinner – not included</div></div>
-          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">Poha, Paratha, Idli, Cheela &amp; more</div></div>
-          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">Special Masala Chai included</div></div>
-          <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day start available</div></div>
-          <div class="plan-row" style="margin-top:8px;">
-            <a href="tel:+919800000000" class="hbtn hbtn-saffron" style="padding:10px 18px;font-size:.77rem;width:100%;justify-content:center;">📞 Call for Rate</a>
-          </div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Lunch</strong> – 12:00–3:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Dinner</strong> – 7:00–10:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>5 Roti</strong> + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🍗</span><div class="plan-row-text"><strong>2 days Non-Veg</strong> per week (Chicken / Egg)</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">Rest of days – regular veg thali</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🌟</span><div class="plan-row-text"><strong>Sunday Special</strong> – included</div></div>
+          <div class="plan-row"><span class="plan-row-icon">💬</span><div class="plan-row-text">WhatsApp group – non-veg day updates</div></div>
+          <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day flexible start available</div></div>
         </div>
       </div>
+
+      <!-- Premium Non-Veg -->
+      <div class="plan-card nonveg sr" style="transition-delay:.12s;border-width:3px;">
+        <div class="plan-top">
+          <div class="plan-badge nonveg-badge">⭐ Premium Non-Veg</div>
+          <div class="plan-icon-wrap" style="background:#fff0f0;border-color:rgba(139,0,0,.2);">🐟</div>
+          <div class="plan-name">Non-Veg Premium</div>
+          <div class="plan-hindi">नॉन-वेज प्रीमियम</div>
+        </div>
+        <div class="plan-price-row nonveg-price">
+          <div>
+            <div class="plan-price">₹3,000</div>
+            <div class="plan-price-meta">/month</div>
+          </div>
+          <div class="plan-per-day">
+            <strong>~₹100</strong>
+            <small>per day</small>
+          </div>
+        </div>
+        <div class="plan-rows">
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Lunch</strong> – 12:00–3:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>Dinner</strong> – 7:00–10:00 PM</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text"><strong>5 Roti</strong> + Chawal + Dal + Sabzi daily</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🐟</span><div class="plan-row-text"><strong>3 days Non-Veg</strong> per week</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🍗</span><div class="plan-row-text"><strong>Fish, Egg &amp; Chicken</strong> – rotating options</div></div>
+          <div class="plan-row"><span class="plan-row-icon">✅</span><div class="plan-row-text">Rest of days – regular veg thali</div></div>
+          <div class="plan-row"><span class="plan-row-icon">🌟</span><div class="plan-row-text"><strong>Sunday Special</strong> – included</div></div>
+          <div class="plan-row"><span class="plan-row-icon">💬</span><div class="plan-row-text">WhatsApp group – schedule updates</div></div>
+          <div class="plan-row"><span class="plan-row-icon">📅</span><div class="plan-row-text">15-day flexible start available</div></div>
+        </div>
+      </div>
+
     </div>
 
     <!-- Flex Banner -->
@@ -1278,8 +1308,9 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
         <p>Month ke beech se bhi join kar sakte hain! <strong style="color:var(--turmeric);">1st ya 15th</strong> — dono se shuru ho sakta hai. PG, flat, hostel wale students ke liye plan customize bhi hoga. Ek call karo, baat karte hain!</p>
         <div class="tag-row">
           <span class="tag hot">📅 15-Day Start</span>
-          <span class="tag">🥔 Aloo Guarantee</span>
+          <span class="tag">🥔 Aloo Guarantee (Veg Premium)</span>
           <span class="tag">🎓 Students</span>
+          <span class="tag meat">🍗 Non-Veg Available</span>
           <span class="tag">🏠 PG / Flat / Hostel</span>
           <span class="tag">🌟 Sunday Special Free</span>
           <span class="tag">💬 WhatsApp Group</span>
@@ -1292,7 +1323,7 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
       <span style="font-size:2rem;flex-shrink:0;">🥔</span>
       <div>
         <h4>अमृत मेस की Aloo Policy – हमारा पक्का वादा! 🙏</h4>
-        <p>Agar koi bhi sabzi pasand nahi uss din — <strong>tension mat lo!</strong> Hum uss sabzi ki jagah <strong>aloo ki sabzi</strong> denge. Bas pehle bata dena. No compromise, ghar jaisa feel guaranteed!</p>
+        <p>Premium Veg plan mein — agar koi bhi sabzi pasand nahi uss din — <strong>tension mat lo!</strong> Hum uss sabzi ki jagah <strong>aloo ki sabzi</strong> denge. Bas pehle bata dena. No compromise, ghar jaisa feel guaranteed!</p>
       </div>
     </div>
   </div>
@@ -1315,17 +1346,6 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
       </div>
     </div>
     <div class="menu-grid sr">
-      <!-- Breakfast -->
-      <div class="menu-card">
-        <div class="mc-head"><div class="mc-icon">🌅</div><div><h3>Breakfast नाश्ता</h3><p>7:00 AM – 10:00 AM</p></div></div>
-        <div class="mc-body">
-          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Poha Jalebi<small>Chhattisgarhi Style</small></div><div class="mc-price">₹30</div></div>
-          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Cheela / Idli Sambar<small>Rice Lentil Crepe</small></div><div class="mc-price">₹35</div></div>
-          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Aloo Paratha + Dahi<small>Butter &amp; Chutney</small></div><div class="mc-price">₹40</div></div>
-          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Paneer Bhurji + Roti<small>Masaledar</small></div><div class="mc-price">₹45</div></div>
-          <div class="mc-row"><div class="mc-name"><span class="vd"></span>Masala Chai + Namkeen<small>Special Blend</small></div><div class="mc-price">₹15</div></div>
-        </div>
-      </div>
 
       <!-- Daily Thali -->
       <div class="menu-card thali-bg">
@@ -1334,14 +1354,36 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
           <div class="thali-title">रोज़ की थाली</div>
           <div class="thali-sub">Har din yehi milega — fresh &amp; unlimited!</div>
           <div class="thali-grid">
-            <div class="ti"><div class="ti-icon">🫓</div><div class="ti-label"><strong>5 Roti</strong><small>Gehu ki taza</small></div></div>
+            <div class="ti"><div class="ti-icon">🫓</div><div class="ti-label"><strong>4–5 Roti</strong><small>Plan ke hisaab se</small></div></div>
             <div class="ti"><div class="ti-icon">🍚</div><div class="ti-label"><strong>Chawal</strong><small>Unlimited</small></div></div>
             <div class="ti"><div class="ti-icon">🫕</div><div class="ti-label"><strong>Dal</strong><small>Tadka daily</small></div></div>
             <div class="ti"><div class="ti-icon">🥬</div><div class="ti-label"><strong>Sabzi</strong><small>Seasonal / Aloo</small></div></div>
             <div class="ti"><div class="ti-icon">🥗</div><div class="ti-label"><strong>Salad</strong><small>Daily</small></div></div>
             <div class="ti"><div class="ti-icon">🫙</div><div class="ti-label"><strong>Achaar+Papad</strong><small>Daily</small></div></div>
           </div>
-          <div class="thali-note">💬 Aaj ki sabzi WhatsApp group mein pata karo!<br/>Schedule fix nahi — taza &amp; seasonal milega.</div>
+          <div class="thali-note">🧈 Ghee &amp; Butter sirf Premium Veg plan mein<br/>💬 Aaj ki sabzi WhatsApp group mein pata karo!</div>
+        </div>
+      </div>
+
+      <!-- Non-Veg Days -->
+      <div class="menu-card" style="background:linear-gradient(160deg,#1a0000 0%,#3d0808 100%);">
+        <div class="mc-head" style="border-bottom-color:#8B0000;"><div class="mc-icon">🍗</div><div><h3 style="color:#ff8888;">Non-Veg Days</h3><p>2–3 days/week (plan ke hisaab)</p></div></div>
+        <div class="mc-body">
+          <div class="mc-row" style="border-bottom-color:rgba(255,100,100,.1);">
+            <div class="mc-name" style="color:#fff;"><span class="nvd"></span>Egg Curry / Anda Bhurji<small style="color:#aaa;">Classic preparation</small></div>
+          </div>
+          <div class="mc-row" style="border-bottom-color:rgba(255,100,100,.1);">
+            <div class="mc-name" style="color:#fff;"><span class="nvd"></span>Chicken Curry / Masala<small style="color:#aaa;">Chhattisgarhi spices</small></div>
+          </div>
+          <div class="mc-row" style="border-bottom-color:rgba(255,100,100,.1);">
+            <div class="mc-name" style="color:#fff;"><span class="nvd"></span>Fish Curry (Premium plan)<small style="color:#aaa;">Fresh fish, desi style</small></div>
+          </div>
+          <div class="mc-row" style="border-bottom-color:rgba(255,100,100,.1);">
+            <div class="mc-name" style="color:#fff;"><span class="nvd"></span>+ 5 Roti + Chawal + Dal<small style="color:#aaa;">Full meal included</small></div>
+          </div>
+          <div style="background:rgba(139,0,0,.2);border:1px solid rgba(139,0,0,.4);padding:9px 12px;border-radius:3px;font-size:.75rem;color:rgba(255,200,200,.7);text-align:center;line-height:1.6;margin-top:10px;">
+            🍗 Normal: 2 days non-veg/week<br/>🐟 Premium: 3 days non-veg/week (Fish + Egg + Chicken)
+          </div>
         </div>
       </div>
 
@@ -1385,41 +1427,17 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
       <div class="wa-body">
         Sabzi ka schedule fix nahi hota — <strong style="color:#25D366;">roz WhatsApp group mein update aata hai!</strong><br/>
         Kya banega lunch mein, kya dinner mein — sab pehle group mein milega.<br/>
-        Join karo, informed raho, aur aloo sabzi bhi yahi request karo! 🙏
+        Non-veg days bhi group mein announce hote hain. Join karo, informed raho! 🙏
       </div>
       <div class="wa-chips">
         <span class="wa-chip">🍽️ Aaj ki sabzi</span>
         <span class="wa-chip">📅 Weekly hints</span>
         <span class="wa-chip">🌟 Sunday confirm</span>
+        <span class="wa-chip">🍗 Non-Veg days</span>
         <span class="wa-chip">⚡ Timing updates</span>
         <span class="wa-chip">🥔 Request Aloo</span>
       </div>
-      <a href="https://wa.me/919800000000" target="_blank" class="wa-btn">💬 Join WhatsApp Group</a>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ CG SPECIAL ══════════ -->
-<section class="sec sec-dark" id="special">
-  <div class="sec-inner">
-    <div class="sec-head sr">
-      <div class="sec-label" style="color:var(--turmeric);">Local Flavours<span style="background:var(--turmeric)"></span></div>
-      <div class="sec-title" style="color:var(--cream);">
-        छत्तीसगढ़ी स्पेशल
-        <span class="en" style="color:var(--turmeric);">Chhattisgarhi Dishes</span>
-      </div>
-      <div class="sec-divider">
-        <div class="sec-divider-line" style="background:linear-gradient(90deg,var(--turmeric),var(--saffron));"></div>
-        <div class="sec-divider-dot" style="background:var(--turmeric);"></div>
-      </div>
-    </div>
-    <div class="cg-grid sr">
-      <div class="cg-card"><span class="cg-icon">🧆</span><div class="cg-name">फरा / Fara</div><div class="cg-eng">Rice Flour Dumplings</div><p class="cg-desc">Steamed rice dumplings with chana dal filling — classic CG comfort.</p></div>
-      <div class="cg-card"><span class="cg-icon">🌽</span><div class="cg-name">बफौरी / Bafauri</div><div class="cg-eng">Steamed Besan Balls</div><p class="cg-desc">Soft besan snack with green chutney. Light, healthy &amp; delicious.</p></div>
-      <div class="cg-card"><span class="cg-icon">🍛</span><div class="cg-name">बोरे भात</div><div class="cg-eng">Fermented Rice</div><p class="cg-desc">Overnight soaked rice with onion &amp; green chilli — original CG meal.</p></div>
-      <div class="cg-card"><span class="cg-icon">🫘</span><div class="cg-name">चीला / Cheela</div><div class="cg-eng">Rice Lentil Crepes</div><p class="cg-desc">Crispy rice &amp; moong dal crepes — breakfast favourite.</p></div>
-      <div class="cg-card"><span class="cg-icon">🥘</span><div class="cg-name">ठेठरी / Thethri</div><div class="cg-eng">Crispy Fried Snack</div><p class="cg-desc">Spiced rice flour fritters, beloved CG festival snack.</p></div>
-      <div class="cg-card"><span class="cg-icon">🍬</span><div class="cg-name">खुरमी / Khurmi</div><div class="cg-eng">Sweet Fried Cookies</div><p class="cg-desc">Wheat &amp; jaggery biscuits — Teeja &amp; Navratri special of CG.</p></div>
+      <a href="https://wa.me/919406258404" target="_blank" class="wa-btn">💬 Join WhatsApp Group</a>
     </div>
   </div>
 </section>
@@ -1438,12 +1456,12 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
       <div class="sec-divider"><div class="sec-divider-line"></div><div class="sec-divider-dot"></div></div>
     </div>
     <div class="stu-grid sr">
-      <div class="stu-card"><span class="stu-icon">📚</span><div class="stu-title">Physics Wallah (PW)</div><p class="stu-desc">Students at PW Vidyapeeth Bhilai — ghar jaisa khana, coaching ke baad energy refuel!</p><span class="stu-dist">📍 Nehru Nagar</span></div>
+      <div class="stu-card"><span class="stu-icon">📚</span><div class="stu-title">Physics Wallah (PW)</div><p class="stu-desc">Students at PW Vidyapeeth Bhilai — ghar jaisa khana, coaching ke baad energy refuel!</p><span class="stu-dist">📍 Nehru Nagar East</span></div>
       <div class="stu-card"><span class="stu-icon">🧪</span><div class="stu-title">Aakash Institute</div><p class="stu-desc">JEE / NEET students — affordable, healthy daily tiffin or mess plan available.</p><span class="stu-dist">📍 Bhilai Area</span></div>
       <div class="stu-card"><span class="stu-icon">🏠</span><div class="stu-title">PG &amp; Flat Wale</div><p class="stu-desc">Khud banana mushkil? Tiffin ghar tak. Fresh, daily, affordable — ghar jaisa!</p><span class="stu-dist">📍 All served areas</span></div>
       <div class="stu-card"><span class="stu-icon">🏢</span><div class="stu-title">Hostel Residents</div><p class="stu-desc">Hostel ka khana bore? Daily subscription ya 15-day plan se switch karo!</p><span class="stu-dist">📍 Nearby areas</span></div>
-      <div class="stu-card"><span class="stu-icon">🌳</span><div class="stu-title">Green Valley</div><p class="stu-desc">Near Nehru Nagar — delivery available. Call to confirm your lane.</p><span class="stu-dist">📍 Nehru Nagar nearby</span></div>
-      <div class="stu-card"><span class="stu-icon">🏘️</span><div class="stu-title">Dixit Colony</div><p class="stu-desc">Dixit Colony &amp; Smriti Nagar — tiffin &amp; mess plan available!</p><span class="stu-dist">📍 Dixit Colony</span></div>
+      <div class="stu-card"><span class="stu-icon">🏘️</span><div class="stu-title">Modal Town</div><p class="stu-desc">Modal Town area mein tiffin &amp; mess plan available! Call to confirm your lane.</p><span class="stu-dist">📍 Modal Town</span></div>
+      <div class="stu-card"><span class="stu-icon">🏡</span><div class="stu-title">Kosha Nagar</div><p class="stu-desc">Kosha Nagar residents — tiffin &amp; mess plan available. Abhi call karo!</p><span class="stu-dist">📍 Kosha Nagar</span></div>
     </div>
   </div>
 </section>
@@ -1456,20 +1474,20 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
         <div class="sec-label">Our Story</div>
         <div class="sec-title">हमारे बारे में<span class="en">About Amrit Mess</span></div>
         <div class="sec-divider" style="margin-bottom:24px;"><div class="sec-divider-line"></div><div class="sec-divider-dot"></div></div>
-        <p>Amrit Mess started <strong>2–3 saal pehle</strong> Bhilai mein ek simple idea ke saath — jo log PG, flat ya hostel mein rehte hain, unhe bhi <strong>ghar jaisa khana</strong> milna chahiye, affordable price mein.</p>
-        <p>Hum Chhattisgarhi aur North Indian dono style ka khana banate hain — ghar ke masale, desi ghee aur taza sabziyon ke saath. Koi artificial flavour nahi, sirf sachcha swad.</p>
+        <p>Amrit Mess started in <strong>January 2025</strong> in Bhilai with a simple idea — jo log PG, flat ya hostel mein rehte hain, unhe bhi <strong>ghar jaisa khana</strong> milna chahiye, affordable price mein.</p>
+        <p>Hum Chhattisgarhi aur North Indian dono style ka khana banate hain — ghar ke masale aur taza sabziyon ke saath. Veg aur Non-Veg dono plans available hain — sab ke liye kuch na kuch hai!</p>
         <p>PW aur Aakash ke students se lekar nearby PG &amp; flat wale — <strong>Amrit Mess Bhilai ka apna mess!</strong></p>
         <div class="about-stats">
-          <div class="about-stat"><strong>2–3</strong><span>Years Serving</span></div>
+          <div class="about-stat"><strong>2025</strong><span>Started Jan</span></div>
           <div class="about-stat"><strong>500+</strong><span>Happy Customers</span></div>
-          <div class="about-stat"><strong>100%</strong><span>Pure Veg</span></div>
+          <div class="about-stat"><strong>Veg+</strong><span>Non-Veg Both</span></div>
         </div>
       </div>
       <div class="about-visual-col sr-right">
         <div class="about-johar">जय जोहार<br/>🙏<br/>छत्तीसगढ़</div>
         <div class="about-cg-text">Jai Johar – Chhattisgarh ki Pehchaan</div>
-        <div class="about-tagline-box">"घर जैसा स्वाद, बाहर मिलता है"</div>
-        <div class="about-since">Chhattisgarhi spices · Desi ghee · Taza roz · No artificial flavours</div>
+        <div class="about-tagline-box">"घर जैसा खाना अब बाहर"</div>
+        <div class="about-since">Chhattisgarhi spices · Taza roz · Veg &amp; Non-Veg · Since Jan 2025 · घर जैसा खाना अब बाहर</div>
       </div>
     </div>
   </div>
@@ -1490,9 +1508,9 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
       </div>
     </div>
     <div class="timing-grid sr">
-      <div class="timing-card"><span class="tc-icon">🌅</span><div class="tc-label">Breakfast नाश्ता</div><div class="tc-time">7:00 – 10:00</div></div>
       <div class="timing-card"><span class="tc-icon">🌞</span><div class="tc-label">Lunch दोपहर</div><div class="tc-time">12:00 – 3:00</div></div>
       <div class="timing-card"><span class="tc-icon">🌙</span><div class="tc-label">Dinner रात</div><div class="tc-time">7:00 – 10:00</div></div>
+      <div class="timing-card"><span class="tc-icon">🍗</span><div class="tc-label">Non-Veg Days</div><div class="tc-time" style="font-size:.85rem;line-height:1.4;">2–3 days/week<br/>WhatsApp pe!</div></div>
       <div class="timing-card" style="border-color:rgba(255,255,255,.4);">
         <span class="tc-icon">🌟</span>
         <div class="tc-label">Sunday Special</div>
@@ -1515,17 +1533,18 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
     </div>
     <div class="map-frame sr">
       <iframe
-        title="Amrit Mess Delivery Area – Bhilai Nehru Nagar"
+        title="Amrit Mess Delivery Area – Bhilai Nehru Nagar East"
         loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29423.45!2d81.3226194!3d21.2014478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a293afc7ef1e89b%3A0x8af565d0d06465ec!2sPhysics%20Wallah%20Vidyapeeth%20Bhilai!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin">
       </iframe>
     </div>
     <div class="area-pills sr" style="transition-delay:.1s">
-      <div class="area-pill"><span class="dot"></span>Nehru Nagar</div>
+      <div class="area-pill"><span class="dot"></span>Nehru Nagar East</div>
       <div class="area-pill"><span class="dot"></span>Smriti Nagar</div>
       <div class="area-pill"><span class="dot"></span>Green Valley</div>
       <div class="area-pill"><span class="dot"></span>Dixit Colony</div>
-      <div class="area-pill"><span class="dot"></span>Supela</div>
+      <div class="area-pill"><span class="dot"></span>Modal Town</div>
+      <div class="area-pill"><span class="dot"></span>Kosha Nagar</div>
       <div class="area-pill"><span class="dot"></span>Sector 6</div>
       <div class="area-pill"><span class="dot"></span>Sector 9 / 10</div>
       <div class="area-pill"><span class="dot"></span>Civic Centre</div>
@@ -1553,40 +1572,50 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
         <div class="cl-title">📍 Address &amp; Plan Details</div>
         <div class="contact-row">
           <div class="cr-icon">📍</div>
-          <p><strong>Address</strong>Nehru Nagar Area, Bhilai,<br/>Chhattisgarh – 490020<br/><span style="font-size:.73rem;color:#bbb;">(Near Physics Wallah &amp; Aakash Institute)</span></p>
+          <p><strong>Address</strong>Nehru Nagar East, Bhilai,<br/>Chhattisgarh – 490020<br/><span style="font-size:.73rem;color:#bbb;">(Near Physics Wallah &amp; Aakash Institute)</span></p>
         </div>
         <div class="contact-row">
           <div class="cr-icon">🕐</div>
-          <p><strong>Tiffin Cut-off</strong>Before 9 AM → Lunch<br/>Before 5 PM → Dinner</p>
+          <p><strong>Order Timings</strong>
+            📞 Lunch Order: <strong>7:00 AM – 12:00 PM</strong><br/>
+            📞 Dinner Order: <strong>3:00 PM – 7:00 PM</strong>
+          </p>
         </div>
         <div class="contact-row">
           <div class="cr-icon">📋</div>
-          <p><strong>Plans</strong>3-Time: ₹3,200/month<br/>2-Time (Lunch+Dinner): ₹2,800/month<br/>Breakfast Only: 📞 Call for rate<br/>15-day flexible start available</p>
+          <p><strong>Plans</strong>
+            Veg Normal: ₹2,500/month (4 Roti)<br/>
+            Veg Premium: ₹2,800/month (5 Roti + Ghee)<br/>
+            Non-Veg Normal: ₹2,800/month (2 days NV)<br/>
+            Non-Veg Premium: ₹3,000/month (3 days NV)<br/>
+            15-day flexible start available
+          </p>
         </div>
         <div class="promise-list">
           <p>
-            🥔 Koi sabzi pasand nahi? <strong>Aloo milegi!</strong><br/>
+            📞 Lunch order: <strong>7 AM – 12 PM</strong><br/>
+            📞 Dinner order: <strong>3 PM – 7 PM</strong><br/>
+            🥔 Koi sabzi pasand nahi? <strong>Aloo milegi! (Premium)</strong><br/>
             🗓️ 15 din se shuru karna? <strong>Possible!</strong><br/>
             🌟 Sunday ko special dinner — <strong>Free!</strong><br/>
-            💬 Aaj ki sabzi — <strong>WhatsApp group mein!</strong><br/>
-            🏡 <strong>Ghar jaisa swad, bahar milta hai.</strong>
+            🍗 Non-veg days — <strong>WhatsApp group mein!</strong><br/>
+            💬 Aaj ki sabzi — <strong>WhatsApp group mein!</strong>
           </p>
         </div>
       </div>
       <div class="contact-right">
         <div class="call-box">
-          <p>📞 Call / WhatsApp for Rate &amp; Booking</p>
-          <span class="call-num">+91 98XXX XXXXX</span>
-          <span class="call-num" style="font-size:1.2rem;">+91 94XXX XXXXX</span>
+          <p>📞 Call for Rate &amp; Booking</p>
+          <span class="call-num">+91 98932 11771</span>
           <div class="note">Available 7 AM – 10 PM · Mon – Sun</div>
           <div class="call-btns">
-            <a href="tel:+919800000000" class="cbtn cbtn-saffron">📞 Call Now</a>
-            <a href="https://wa.me/919800000000" target="_blank" class="cbtn cbtn-green">💬 WhatsApp</a>
+            <a href="tel:+919893211771" class="cbtn cbtn-saffron">📞 Call Now</a>
+            <a href="https://wa.me/919406258404" target="_blank" class="cbtn cbtn-green">💬 WhatsApp</a>
           </div>
         </div>
         <div class="wa-join-box">
-          <p>Daily sabzi updates &amp; announcements aate hain group mein. Join karo, informed raho!</p>
-          <a href="https://wa.me/919800000000" target="_blank">💬 Join WhatsApp Group</a>
+          <p>💬 WhatsApp: <strong style="color:#25D366;">+91 94062 58404</strong><br/>Daily sabzi updates &amp; non-veg day announcements aate hain group mein. Join karo, informed raho!</p>
+          <a href="https://wa.me/919406258404" target="_blank">💬 Join WhatsApp Group</a>
         </div>
       </div>
     </div>
@@ -1601,15 +1630,16 @@ footer p{color:rgba(255,255,255,.25);font-size:.75rem;margin-bottom:3px;}
     <div class="footer-ornament-line r"></div>
   </div>
   <div class="footer-logo">अमृत मेस</div>
-  <div class="footer-tagline">"घर जैसा स्वाद, बाहर मिलता है"</div>
-  <p>Amrit Mess, Bhilai – Authentic Indian &amp; Chhattisgarhi Pure Veg Cuisine</p>
+  <div class="footer-tagline">"घर जैसा खाना अब बाहर"</div>
+  <p>Amrit Mess, Bhilai – Authentic Indian &amp; Chhattisgarhi Veg &amp; Non-Veg Cuisine</p>
   <div class="footer-rates">
-    <span class="footer-rate">3-Time ₹3,200/mo</span>
-    <span class="footer-rate">2-Time ₹2,800/mo</span>
-    <span class="footer-rate">Breakfast – Call</span>
+    <span class="footer-rate">Veg Normal ₹2,500/mo</span>
+    <span class="footer-rate">Veg Premium ₹2,800/mo</span>
+    <span class="footer-rate">NV Normal ₹2,800/mo</span>
+    <span class="footer-rate">NV Premium ₹3,000/mo</span>
     <span class="footer-rate">15-Day Flexible Start</span>
   </div>
-  <p style="font-size:.72rem;color:rgba(255,255,255,.2);">Nehru Nagar · Smriti Nagar · Green Valley · Dixit Colony · Supela &amp; nearby Bhilai</p>
+  <p style="font-size:.72rem;color:rgba(255,255,255,.2);">Nehru Nagar East · Smriti Nagar · Green Valley · Dixit Colony · Modal Town · Kosha Nagar &amp; nearby Bhilai</p>
   <p style="margin-top:10px;font-size:.78rem;">Made with ❤️ in Bhilai &nbsp;|&nbsp; जय जोहार 🌾</p>
   <div class="footer-bottom">
     <p>Website designed &amp; developed by <a href="https://rounakdadsena.vercel.app/" target="_blank">Rounak Dadsena</a> 🚀</p>
